@@ -4,8 +4,10 @@
 <meta name="google-site-verification" content="W68-2F5KLw8_Ln-Rf6vooBTkK04TWZPxihgs2ntiTXA" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>هودي أوفر سايز مطبوع — نيش</title>
+<title>هودي أوفر سايز مطبوع — نول</title>
 <meta name="description" content="هودي أوفر سايز 310 جرام بطبعة باروك على الضهر. سعر واضح، مقاسات بالسنتيمتر، توصيل ٤–٧ أيام عمل، وشحن محسوب حسب المحافظة.">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -23,6 +25,7 @@
   header.top{border-bottom:1px solid var(--line);background:rgba(250,247,241,.92);position:sticky;top:0;z-index:9;backdrop-filter:blur(8px)}
   header.top .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand .brand-mark{width:28px;height:28px;display:inline-block;vertical-align:-6px;margin-inline-end:8px}
   .brand span{color:var(--gold)}
   .top a.cta{background:var(--green);color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px}
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:38px 0 10px;align-items:start}
@@ -69,11 +72,11 @@
   .err{background:#fdecec;border:1px solid #f3c2c2;color:#8a2b2b;border-radius:14px;padding:14px;display:none;font-size:14px}
 </style>
 <link rel="stylesheet" href="restyle.css">
-<link rel="canonical" href="https://qalabi.github.io/store/"><meta property="og:title" content="هودي أوفر سايز مطبوع — نيش"><meta property="og:description" content="هودي أوفر سايز 310 جرام بطبعة باروك على الضهر. سعر واضح، مقاسات بالسنتيمتر، توصيل ٤–٧ أيام عمل، وشحن محسوب حسب المحافظة."><meta property="og:url" content="https://qalabi.github.io/store/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="نيش"></head>
+<link rel="canonical" href="https://qalabi.github.io/store/"><meta property="og:title" content="هودي أوفر سايز مطبوع — نول"><meta property="og:description" content="هودي أوفر سايز 310 جرام بطبعة باروك على الضهر. سعر واضح، مقاسات بالسنتيمتر، توصيل ٤–٧ أيام عمل، وشحن محسوب حسب المحافظة."><meta property="og:url" content="https://qalabi.github.io/store/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="نول"></head>
 <body>
 
 <header class="top"><div class="wrap bar">
-  <div class="brand">ني<span>ش</span></div>
+  <div class="brand"><img class="brand-mark" src="icons/mark-96.png" alt="" width="28" height="28">نو<span>ل</span></div>
   <a class="cta" href="#order">اطلب الهودي</a>
 </div></header>
 
@@ -193,7 +196,7 @@
   </section>
 
   <footer>
-    نيش — متجر مستقل لتصاميم ملابس محدودة. الأسعار بالجنيه المصري. القطع بتتعمل بعد الطلب.
+    نول — متجر مستقل لتصاميم ملابس محدودة. الأسعار بالجنيه المصري. القطع بتتعمل بعد الطلب.
   </footer>
 </div>
 
@@ -246,7 +249,7 @@
     const ship = shipFor(data.governorate);
     const payload = {
       access_key: CFG.formKey,
-      subject: "طلب هودي — نيش",
+      subject: "طلب هودي — نول",
       "الاسم": data.name, "الموبايل": data.phone, "المحافظة": data.governorate,
       "العنوان": data.address, "المقاس": data.size, "اللون": data.color,
       "ملاحظات": data.notes || "-",
