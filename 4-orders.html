@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نول — لوحة الطلبات</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<style>
+  :root{--ink:#12141a;--card:#1b1e26;--line:#2b2f3a;--accent:#ff5a3c;--muted:#a9a5a0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:#e9e6df;font:15px/1.7 "IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:21px;margin:0 0 4px;font-weight:800}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px}
+  input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#12141a;color:#fff;font:inherit}
+  button{padding:11px 16px;border-radius:10px;border:0;background:var(--accent);color:#fff;font:700 14px inherit;cursor:pointer}
+  button.ghost{background:transparent;border:1px solid var(--line);color:#e9e6df;font-weight:600}
+  button.tiny{padding:6px 10px;font-size:12.5px;border-radius:8px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .msg{margin-top:10px;font-size:13px;min-height:18px;color:var(--muted)}
+  .msg.bad{color:#ff7a63}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+  .stat b{display:block;font-size:18px;color:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+  .ref{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#ffb3a5;direction:ltr;display:inline-block}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;border:1px solid var(--line)}
+  .pill.new{border-color:#ff5a3c;color:#ff8a72}
+  .pill.confirmed{border-color:#4b9be0;color:#7cbdf0}
+  .pill.shipped{border-color:#c9a227;color:#e6c555}
+  .pill.done{border-color:#3f9d63;color:#6cc98c}
+  .pill.cancelled{border-color:#6b6b6b;color:#9a9a9a}
+  .tbl{overflow-x:auto}
+  .hide{display:none}
+  .note{color:var(--muted);font-size:12.5px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة الطلبات</h1>
+  <p class="sub">كل طلب جاي من صفحة المتجر بيتسجل هنا أول ما العميل يبعته، وتقدر تغيّر حالته.</p>
+
+  <div id="signin" class="card" style="max-width:420px">
+    <div class="row" style="justify-content:space-between"><b>دخول صاحب المتجر</b></div>
+    <label>البريد</label>
+    <input id="email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com">
+    <label>كلمة السر</label>
+    <input id="pass" type="password" dir="ltr" autocomplete="current-password">
+    <div class="row" style="margin-top:14px">
+      <button id="btnIn" type="button">دخول</button>
+      <button id="btnUp" class="ghost" type="button">أول مرة: إنشاء الحساب</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <p class="note">الحساب ده لحسابك انت بس. الطلبات مش بتظهر لحد تاني.</p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-bottom:12px">
+      <button id="btnReload" class="ghost" type="button">تحديث</button>
+      <button id="btnOut" class="ghost" type="button">خروج</button>
+      <span class="note" id="who" style="margin:0"></span>
+    </div>
+    <div class="card tbl">
+      <table>
+        <thead><tr>
+          <th>رقم الطلب</th><th>التاريخ</th><th>الاسم</th><th>الموبايل</th><th>المحافظة</th><th>العنوان</th>
+          <th>المقاس</th><th>اللون</th><th>ملاحظات</th><th>الإجمالي</th><th>الحالة</th><th></th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="12">بيحمّل…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">الأرقام بتتحسب زي ما ظهرت للعميل في صفحة الطلب.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SB = 'https://looepytttvyowhtenmnp.supabase.co';
+  var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
+  var SS = 'nawl.admin.session';
+  var s = read();
+
+  function read() { try { return JSON.parse(localStorage.getItem(SS) || 'null'); } catch (e) { return null; } }
+  function write(v) { try { if (v) localStorage.setItem(SS, JSON.stringify(v)); else localStorage.removeItem(SS); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function msg(t, bad) { var m = $('msg'); m.textContent = t || ''; m.className = 'msg' + (bad ? ' bad' : ''); }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function auth(path, body) {
+    return fetch(SB + '/auth/v1/' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error(j.msg || j.error_description || j.message || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+  function adopt(j, email) {
+    if (!j || !j.access_token) throw new Error('الحساب محتاج تأكيد البريد الأول.');
+    s = { at: j.access_token, rt: j.refresh_token, exp: Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: (j.user && j.user.email) || email || '' };
+    write(s);
+  }
+  function fresh() {
+    if (!s) return Promise.reject(new Error('مش مسجل دخول'));
+    if (s.exp - Math.floor(Date.now() / 1000) > 90) return Promise.resolve();
+    return auth('token?grant_type=refresh_token', { refresh_token: s.rt }).then(function (j) { adopt(j, s.email); })
+      .catch(function (e) { s = null; write(null); throw e; });
+  }
+  function api(path, opt) {
+    opt = opt || {};
+    return fresh().then(function () {
+      return fetch(SB + '/rest/v1/' + path, {
+        method: opt.method || 'GET',
+        headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + s.at, Prefer: opt.prefer || '' },
+        body: opt.body
+      }).then(function (r) {
+        if (!r.ok) return r.text().then(function (x) { throw new Error('HTTP ' + r.status + ' ' + x.slice(0, 160)); });
+        return r.status === 204 ? null : r.json().catch(function () { return null; });
+      });
+    });
+  }
+
+  var STATUS = ['new', 'confirmed', 'shipped', 'done', 'cancelled'];
+  var LABEL = { new: 'جديد', confirmed: 'مؤكد', shipped: 'اتشحن', done: 'خلص', cancelled: 'ملغي' };
+
+  function show() {
+    var on = !!s;
+    $('signin').classList.toggle('hide', on);
+    $('app').classList.toggle('hide', !on);
+    if (on) { $('who').textContent = s.email; load(); }
+  }
+
+  function load() {
+    $('rows').innerHTML = '<tr><td colspan="12">بيحمّل…</td></tr>';
+    api('nawl_orders?select=*&order=created_at.desc&limit=300').then(function (rows) {
+      rows = rows || [];
+      var sum = rows.reduce(function (a, r) { return a + (r.total || 0); }, 0);
+      var fresh = rows.filter(function (r) { return r.status === 'new'; }).length;
+      $('stats').innerHTML = '<div class="stat">طلبات <b>' + rows.length + '</b></div>'
+        + '<div class="stat">جديدة <b>' + fresh + '</b></div>'
+        + '<div class="stat">إجمالي القيمة <b>' + sum.toLocaleString('ar-EG') + ' ج.م</b></div>';
+      if (!rows.length) { $('rows').innerHTML = '<tr><td colspan="12">مفيش طلبات لسه.</td></tr>'; return; }
+      $('rows').innerHTML = rows.map(function (r) {
+        var d = r.created_at ? new Date(r.created_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+        return '<tr data-id="' + esc(r.id) + '">'
+          + '<td><span class="ref">' + esc(r.ref) + '</span></td>'
+          + '<td style="white-space:nowrap">' + esc(d) + '</td>'
+          + '<td>' + esc(r.name) + '</td>'
+          + '<td dir="ltr" style="white-space:nowrap"><a href="tel:' + esc(r.phone) + '" style="color:#7cbdf0;text-decoration:none">' + esc(r.phone) + '</a></td>'
+          + '<td>' + esc(r.governorate) + '</td>'
+          + '<td style="max-width:220px">' + esc(r.address) + '</td>'
+          + '<td>' + esc(r.size) + '</td>'
+          + '<td>' + esc(r.color) + '</td>'
+          + '<td style="max-width:180px">' + esc(r.notes) + '</td>'
+          + '<td style="white-space:nowrap">' + (r.total != null ? Number(r.total).toLocaleString('ar-EG') + ' ج.م' : '—') + '</td>'
+          + '<td><span class="pill ' + esc(r.status) + '">' + (LABEL[r.status] || esc(r.status)) + '</span></td>'
+          + '<td><select class="tiny st" style="width:auto">' + STATUS.map(function (x) {
+            return '<option value="' + x + '"' + (x === r.status ? ' selected' : '') + '>' + LABEL[x] + '</option>';
+          }).join('') + '</select></td></tr>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('select.st'), function (sel) {
+        sel.addEventListener('change', function () {
+          var id = sel.closest('tr').getAttribute('data-id');
+          api('nawl_orders?id=eq.' + encodeURIComponent(id), {
+            method: 'PATCH', prefer: 'return=minimal', body: JSON.stringify({ status: sel.value })
+          }).then(function () { load(); }).catch(function (e) { alert('مش اتحفظ: ' + e.message); });
+        });
+      });
+    }).catch(function (e) {
+      $('rows').innerHTML = '<tr><td colspan="12">مش قادر يجيب الطلبات: ' + esc(e.message) + '</td></tr>';
+    });
+  }
+
+  $('btnIn').addEventListener('click', function () {
+    var e = $('email').value.trim(), p = $('pass').value;
+    if (!e || !p) { msg('اكتب البريد وكلمة السر', true); return; }
+    msg('بيدخل…');
+    auth('token?grant_type=password', { email: e, password: p }).then(function (j) {
+      adopt(j, e); msg(''); show();
+    }).catch(function (x) { msg(x.message === 'Invalid login credentials' ? 'البريد أو كلمة السر غلط' : x.message, true); });
+  });
+  $('btnUp').addEventListener('click', function () {
+    var e = $('email').value.trim(), p = $('pass').value;
+    if (!e || p.length < 6) { msg('اكتب بريد وكلمة سر ٦ حروف على الأقل', true); return; }
+    msg('بيعمل الحساب…');
+    auth('signup', { email: e, password: p }).then(function (j) {
+      adopt(j, e); msg(''); show();
+    }).catch(function (x) { msg(x.message, true); });
+  });
+  $('btnOut').addEventListener('click', function () { s = null; write(null); show(); });
+  $('btnReload').addEventListener('click', load);
+
+  show();
+})();
+</script>
+</body>
+</html>
