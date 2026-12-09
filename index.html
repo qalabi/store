@@ -91,6 +91,8 @@
   .hdr-right{display:flex;align-items:center;gap:10px}
   .langbtn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
   .langbtn:hover{border-color:var(--green);color:var(--green)}
+  .sizehint{font-weight:500;font-size:12.5px;color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green);margin-inline-start:8px}
+  .fitsnap{font-size:12.8px;color:var(--muted);margin:6px 0 0;min-height:18px}
   .lead{color:var(--muted);font-size:14.5px;margin:-6px 0 16px}
   .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
@@ -157,8 +159,9 @@
       <div id="order">
         <form id="orderForm">
           <div class="field">
-            <label>المقاس</label>
+            <label>المقاس <a class="sizehint" href="#sizes" data-en="Size guide in cm">المقاسات بالسنتيمتر</a></label>
             <div class="sizes" id="sizeRow"></div>
+            <p class="fitsnap" id="fitSnap" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="color">اللون</label>
@@ -193,6 +196,7 @@
             <div style="display:flex;justify-content:space-between;font-size:14.5px"><span>الهودي</span><span id="sumItem">١٬١٩٠ ج.م</span></div>
             <div style="display:flex;justify-content:space-between;font-size:14.5px;margin-top:6px"><span>الشحن</span><span id="sumShip">—</span></div>
             <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16.5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span>الإجمالي</span><span id="sumTotal">—</span></div>
+            <div id="etaLine" style="display:none;font-size:13.5px;color:var(--muted);margin-top:8px"></div>
           </div>
           <button class="order" type="submit">اطلب الهودي</button>
           <p class="pay-note">بعد ما تبعت الطلب بنكلمك على واتساب نأكد المقاس واللون والعنوان والسعر النهائي، وبعد التأكيد بتدفع بالإنستاباي أو المحفظة قبل الطباعة. الدفع عند الاستلام مش مفعّل عندنا لسه.</p>
@@ -249,7 +253,7 @@
     <p style="color:var(--muted);font-size:12.5px;margin-top:14px">الصور من ويكيميديا كومنز، وصاحب كل صورة ورخصتها مكتوبين تحتها. الصورة بتوضح شكل القطعة، ومش صورة لقطعة موجودة عندنا دلوقتي.</p>
   </section>
 
-  <section>
+  <section id="sizes">
     <h2>المقاسات بالسنتيمتر</h2>
     <p style="color:var(--muted);font-size:14.5px;margin-top:-6px">العرض مقاس القطعة مفروشة من تحت الباط للباط، مش محيط الجسم. قيس هودي عندك بنفس الطريقة وقارن.</p>
     <table>
@@ -334,7 +338,42 @@
     document.getElementById("sumTotal").textContent = ship ? ar(CFG.price + ship) + CUR() : "—";
     document.getElementById("priceLine").innerHTML = ar(CFG.price) + CUR() + (window.NWL_LANG === "en" ? "<small>Back print included · shipping is calculated by governorate</small>" : "<small>شامل الطبعة على الضهر · الشحن يُحسب حسب المحافظة</small>");
   }
-  gov.addEventListener("change", refresh); refresh();
+  /* تاريخ الوصول: ٤–٧ أيام عمل من النهاردة، والجمعة مش يوم عمل */
+  function addWorkDays(from, n) {
+    var d = new Date(from.getTime()), added = 0;
+    while (added < n) { d.setDate(d.getDate() + 1); if (d.getDay() !== 5) added++; }
+    return d;
+  }
+  function etaText() {
+    var now = new Date(), a = addWorkDays(now, 4), b = addWorkDays(now, 7);
+    var fmt = function (d) {
+      return d.toLocaleDateString(window.NWL_LANG === "en" ? "en-GB" : "ar-EG", { day: "numeric", month: "long" });
+    };
+    return window.NWL_LANG === "en"
+      ? "Estimated arrival if you confirm today: " + fmt(a) + " to " + fmt(b)
+      : "الوصول المتوقع لو أكدت النهاردة: " + fmt(a) + " – " + fmt(b);
+  }
+  function refreshEta() {
+    var el = document.getElementById("etaLine"), g = gov.value;
+    if (!el) return;
+    if (!g || NO_DELIVERY.indexOf(g) > -1) { el.style.display = "none"; return; }
+    el.textContent = etaText(); el.style.display = "block";
+  }
+  gov.addEventListener("change", refresh); gov.addEventListener("change", refreshEta); refresh(); refreshEta();
+  window.NWL_REFRESH = function () { refresh(); refreshEta(); };
+
+  /* ملاحظة المقاس: بنقارن عرض القطعة بعرض الهودي اللي العميل بيقيسه بنفسه */
+  var FIT = {S:56, M:58, L:62, XL:64, "2XL":66};
+  var sizeRowEl = document.getElementById("sizeRow");
+  if (sizeRowEl) {
+    sizeRowEl.addEventListener("change", function (e) {
+      var s = e.target && e.target.value, el = document.getElementById("fitSnap");
+      if (!el || !FIT[s]) return;
+      el.textContent = window.NWL_LANG === "en"
+        ? "Size " + s + ": the garment measures " + FIT[s] + " cm armpit to armpit laid flat."
+        : "مقاس " + s + ": عرض القطعة " + FIT[s] + " سم من الباط للباط وهي مفروشة.";
+    });
+  }
 
   /* مفيش listener على الفورم هنا: الطلب بيتسجل في القاعدة في orders.js،
      والإيميل بيتبعت من هناك بعد نجاح التسجيل بس. النتيجة اللي العميل بيشوفها واحدة. */
