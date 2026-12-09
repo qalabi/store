@@ -291,11 +291,10 @@
   }
   gov.addEventListener("change", refresh); refresh();
 
-  const form = document.getElementById("orderForm");
-  form.addEventListener("submit", async e=>{
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form).entries());
-    if (NO_DELIVERY.includes(data.governorate)) return;
+  /* مفيش listener على الفورم هنا: الطلب بيتسجل في القاعدة في orders.js،
+     والإيميل بيتبعت من هناك بعد نجاح التسجيل بس. النتيجة اللي العميل بيشوفها واحدة. */
+  window.NWL_EMAIL = function (data) {
+    if (!data) return;
     const ship = shipFor(data.governorate);
     const payload = {
       access_key: CFG.formKey,
@@ -306,20 +305,12 @@
       "الشحن": ship + " ج.م", "الإجمالي": (CFG.price + ship) + " ج.م",
       "طريقة الدفع": CFG.codEnabled ? "الدفع عند الاستلام" : "إنستاباي/محفظة بعد التأكيد"
     };
-    try{
-      const r = await fetch("https://api.web3forms.com/submit", {
-        method:"POST",
-        headers:{"Content-Type":"application/json","Accept":"application/json"},
-        body: JSON.stringify(payload)
-      });
-      const j = await r.json();
-      if(!j.success) throw new Error("submit failed");
-      form.style.display = "none";
-      document.getElementById("okMsg").style.display = "block";
-    }catch(err){
-      document.getElementById("errMsg").style.display = "block";
-    }
-  });
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(function () {});
+  };
 </script>
 <footer id="qg-footer" dir="rtl" lang="ar">
 <style>

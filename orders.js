@@ -66,7 +66,8 @@
     } catch (e) {}
   }
 
-  form.addEventListener('submit', function () {
+  form.addEventListener('submit', function (e) {
+    if (e && e.preventDefault) e.preventDefault();
     if (finished) return;
     var d;
     try { d = Object.fromEntries(new FormData(form).entries()); } catch (e) { return; }
@@ -106,8 +107,16 @@
         ok.appendChild(p);
       }
       holdSuccess();
+      /* الإيميل نسخة زيادة بس، وبيتبعت بعد ما الطلب يتسجل بنجاح.
+         لو البريد رفض، العميل مش بيشوف حاجة: نتيجته ظهرت خلاص. */
+      if (window.NWL_EMAIL) { try { window.NWL_EMAIL(d); } catch (errMail) {} }
     }).catch(function () {
-      /* قاعدة البيانات وقعت: سيب رسالة الموقع زي ما هي، الطلب فعلاً ماضاعش */
+      /* التسجيل فشل: مفيش طلب ومفيش إيميل، والعميل لازم يشوف إن الطلب ما تمش. */
+      if (finished || saved) return;
+      var okEl = document.getElementById('okMsg');
+      var errEl = document.getElementById('errMsg');
+      if (okEl) okEl.style.display = 'none';
+      if (errEl) errEl.style.display = 'block';
     });
   });
 })();
