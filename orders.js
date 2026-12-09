@@ -103,9 +103,22 @@
         var p = document.createElement('div');
         p.id = 'orderRef';
         p.style.cssText = 'margin-top:12px;font-size:15px;opacity:.9';
-        p.textContent = 'رقم طلبك: ' + ref;
+        p.textContent = (window.NWL_LANG === 'en' ? 'Order number: ' : 'رقم طلبك: ') + ref;
         ok.appendChild(p);
+        /* زر نسخ رقم الطلب: العميل بيحتفظ بيه من غير ما يحدد النص بإيده */
+        var cp = document.createElement('button');
+        cp.type = 'button';
+        cp.className = 'copyref';
+        cp.textContent = window.NWL_LANG === 'en' ? 'Copy the order number' : 'انسخ رقم الطلب';
+        cp.style.cssText = 'margin-top:10px;background:#1f4a37;color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer';
+        cp.addEventListener('click', function () {
+          var done = function () { cp.textContent = window.NWL_LANG === 'en' ? 'Copied' : 'اتنسخ'; };
+          if (navigator.clipboard) navigator.clipboard.writeText(ref).then(done, done);
+          else done();
+        });
+        ok.appendChild(cp);
       }
+      if (window.NWL_DRAFT_CLEAR) { try { window.NWL_DRAFT_CLEAR(); } catch (e) {} }
       holdSuccess();
       /* الإيميل نسخة زيادة بس، وبيتبعت بعد ما الطلب يتسجل بنجاح.
          لو البريد رفض، العميل مش بيشوف حاجة: نتيجته ظهرت خلاص. */
