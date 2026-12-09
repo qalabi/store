@@ -55,8 +55,6 @@
   button.order{width:100%;padding:15px;border:0;border-radius:14px;background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;margin-top:8px}
   button.order:hover{filter:brightness(1.08)}
   .pay-note{font-size:13px;color:var(--muted);margin:10px 0 0}
-  .orderClosed{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0 0}
-  .orderClosed p{margin:0;font-size:14.5px}
   section{padding:44px 0;border-top:1px solid var(--line);margin-top:34px}
   h2{font-size:23px;margin:0 0 14px}
   table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -96,7 +94,9 @@
 <body>
 
 <header class="top"><div class="wrap bar">
-  <div class="brand"><img class="brand-mark" src="icons/mark-96.png" alt="" width="28" height="28">نو<span>ل</span></div> <a class="cta" href="#order">اطلب الهودي</a> </div></header>
+  <div class="brand"><img class="brand-mark" src="icons/mark-96.png" alt="" width="28" height="28">نو<span>ل</span></div>
+  <a class="cta" href="#order">اطلب الهودي</a>
+</div></header>
 
 <div class="wrap">
   <div class="hero">
@@ -124,12 +124,51 @@
         <li><span>الشحن</span><b>٧٥ ج.م القاهرة والجيزة · ١٥٠ ج.م باقي المحافظات</b></li>
       </ul>
 
-      <div id="order" class="ord">
-        <p class="shipnote">١٬١٩٠ ج.م شامل الطبعة · الشحن ٧٥ ج.م القاهرة والجيزة و١٥٠ ج.م باقي المحافظات · التوصيل ٤–٧ أيام عمل بعد التأكيد.</p>
-
-        <div class="orderClosed">
-          <p><b>الطلب على الموقع مش متاح حاليًا.</b> المنتج والسعر والمواصفات معروضة زي ما هي، لكن الصفحة دي مبتاخدش طلبات ومفيش فيها دفع ولا استمارة.</p>
-        </div>
+      <div id="order">
+        <form id="orderForm">
+          <div class="field">
+            <label>المقاس</label>
+            <div class="sizes" id="sizeRow"></div>
+          </div>
+          <div class="field">
+            <label for="color">اللون</label>
+            <select id="color" name="color" required>
+              <option value="أسود">أسود</option>
+              <option value="رمادي">رمادي</option>
+              <option value="رمادي فاتح">رمادي فاتح</option>
+              <option value="أبيض">أبيض</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="name">الاسم</label>
+            <input id="name" name="name" required placeholder="الاسم زي ما يكتب على الشحنة">
+          </div>
+          <div class="field">
+            <label for="phone">الموبايل (واتساب)</label>
+            <input id="phone" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="gov">المحافظة</label>
+            <select id="gov" name="governorate" required></select>
+          </div>
+          <div class="field">
+            <label for="addr">العنوان بالتفصيل</label>
+            <textarea id="addr" name="address" rows="2" required placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+          </div>
+          <div class="field">
+            <label for="notes">ملاحظات (اختياري)</label>
+            <input id="notes" name="notes" placeholder="مثال: عايز الطبعة أصغر">
+          </div>
+          <div class="field" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px">
+            <div style="display:flex;justify-content:space-between;font-size:14.5px"><span>الهودي</span><span id="sumItem">١٬١٩٠ ج.م</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14.5px;margin-top:6px"><span>الشحن</span><span id="sumShip">—</span></div>
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16.5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span>الإجمالي</span><span id="sumTotal">—</span></div>
+          </div>
+          <button class="order" type="submit">اطلب الهودي</button>
+          <p class="pay-note">بعد ما تبعت الطلب بنكلمك على واتساب نأكد المقاس واللون والعنوان والسعر النهائي، وبعد التأكيد بتدفع بالإنستاباي أو المحفظة قبل الطباعة. الدفع عند الاستلام مش مفعّل عندنا لسه.</p>
+          <div class="ok" id="okMsg">وصلنا طلبك. هنتواصل معاك على نفس الرقم لتأكيد المقاس واللون والعنوان قبل الطباعة.</div>
+          <div class="err" id="errMsg">الطلب مابعتبش. جرّب تاني، ولو المشكلة كررت اتصل بينا على نفس رقم الواتساب اللي وصلك منه الطلب.</div>
+        </form>
       </div>
     </div>
   </div>
@@ -211,6 +250,77 @@
   </footer>
 </div>
 
+<script>
+  // ===== إعدادات قابلة للتغيير في مكان واحد =====
+  const CFG = {
+    price: 1190,            // سعر الهودي شامل الطبعة
+    shipCairo: 75,          // القاهرة والجيزة
+    shipOther: 150,         // باقي المحافظات
+    codEnabled: false,      // الدفع عند الاستلام — يتفعّل لما حساب الشحن يبقى جاهز
+    formKey: "5540ae43-bff3-4137-b36d-840a585f30c6"
+  };
+  const CAIRO = ["القاهرة","الجيزة","القليوبية"];
+  const NO_DELIVERY = ["الأقصر","البحر الأحمر","شمال سيناء","الوادي الجديد"];
+  const GOVS = ["القاهرة","الجيزة","القليوبية","الإسكندرية","الدقهلية","الشرقية","المنوفية","الغربية","كفر الشيخ","البحيرة","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","البحر الأحمر","الوادي الجديد","مطروح"];
+  const SIZES = ["S","M","L","XL","2XL"];
+  const ar = n => n.toLocaleString("ar-EG");
+
+  const sizeRow = document.getElementById("sizeRow");
+  SIZES.forEach((s,i)=>{
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="radio" name="size" value="${s}" ${i===1?"checked":""}><span>${s}</span>`;
+    sizeRow.appendChild(l);
+  });
+
+  const gov = document.getElementById("gov");
+  GOVS.forEach(g=>{
+    const o = document.createElement("option");
+    o.value = g; o.textContent = NO_DELIVERY.includes(g) ? g + " (مش بنوصّل حاليًا)" : g;
+    if (NO_DELIVERY.includes(g)) o.disabled = true;
+    gov.appendChild(o);
+  });
+
+  function shipFor(g){ return CAIRO.includes(g) ? CFG.shipCairo : CFG.shipOther; }
+  function refresh(){
+    const g = gov.value;
+    const ship = g ? shipFor(g) : null;
+    document.getElementById("sumItem").textContent = ar(CFG.price) + " ج.م";
+    document.getElementById("sumShip").textContent = ship ? ar(ship) + " ج.م" : "—";
+    document.getElementById("sumTotal").textContent = ship ? ar(CFG.price + ship) + " ج.م" : "—";
+    document.getElementById("priceLine").innerHTML = ar(CFG.price) + " ج.م<small>شامل الطبعة على الضهر · الشحن يُحسب حسب المحافظة</small>";
+  }
+  gov.addEventListener("change", refresh); refresh();
+
+  const form = document.getElementById("orderForm");
+  form.addEventListener("submit", async e=>{
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (NO_DELIVERY.includes(data.governorate)) return;
+    const ship = shipFor(data.governorate);
+    const payload = {
+      access_key: CFG.formKey,
+      subject: "طلب هودي — نول",
+      "الاسم": data.name, "الموبايل": data.phone, "المحافظة": data.governorate,
+      "العنوان": data.address, "المقاس": data.size, "اللون": data.color,
+      "ملاحظات": data.notes || "-",
+      "الشحن": ship + " ج.م", "الإجمالي": (CFG.price + ship) + " ج.م",
+      "طريقة الدفع": CFG.codEnabled ? "الدفع عند الاستلام" : "إنستاباي/محفظة بعد التأكيد"
+    };
+    try{
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json();
+      if(!j.success) throw new Error("submit failed");
+      form.style.display = "none";
+      document.getElementById("okMsg").style.display = "block";
+    }catch(err){
+      document.getElementById("errMsg").style.display = "block";
+    }
+  });
+</script>
 <footer id="qg-footer" dir="rtl" lang="ar">
 <style>
 #qg-footer{background:#12141a;color:#e9e6df;margin:0;padding:34px 18px 26px;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
@@ -225,36 +335,6 @@
 #qg-footer .qg-foot a{color:#c9c5bf;text-decoration:none}
 #qg-footer .qg-foot a:hover{color:#fff}
 @media(max-width:520px){#qg-footer{padding:26px 14px 20px}#qg-footer nav{gap:6px 14px}}
-
-  .ord{margin:18px 0 0}
-  .ord .shipnote{font-size:13.5px;color:var(--muted);margin:0 0 18px}
-  .ord .f{margin:0 0 13px}
-  .ord label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px}
-  .ord select,.ord input,.ord textarea{width:100%;padding:11px 12px;border:1px solid var(--line);
-    border-radius:11px;background:#fff;font:inherit;color:inherit}
-  .ord .sizes{display:flex;gap:8px;flex-wrap:wrap}
-  .ord .sizes label{display:inline-flex;align-items:center;justify-content:center;min-width:54px;
-    padding:9px 0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;
-    font-weight:600;margin:0}
-  .ord .sizes input{position:absolute;opacity:0;width:0;height:0}
-  .ord .sizes label:has(input:checked){border-color:var(--green,#1f4a37);
-    box-shadow:0 0 0 1px var(--green,#1f4a37) inset;color:var(--green,#1f4a37)}
-  .ord .sum{background:#faf7f1;border:1px solid var(--line);border-radius:13px;padding:13px;margin:4px 0 14px}
-  .ord .sum div{display:flex;justify-content:space-between;font-size:14.5px;margin:0 0 6px}
-  .ord .sum div:last-child{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:800;font-size:16.5px}
-  .ord button{width:100%;padding:15px;border:0;border-radius:14px;background:var(--green,#1f4a37);
-    color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
-  .ord button:disabled{opacity:.6;cursor:default}
-  .ord .pay{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin:14px 0 0}
-  .ord .pay h3{margin:0 0 8px;font-size:16px}
-  .ord .pay p{margin:0 0 7px;font-size:14px;color:#33302a}
-  .ord .pay p:last-child{margin:0}
-  .ord .ok{display:none;background:#eaf3ee;border:1px solid #bcd8c8;color:#1f4a37;border-radius:14px;padding:18px;margin:14px 0 0}
-  .ord .ok b{display:block;font-size:17px;margin:0 0 6px}
-  .ord .ok .num{font-size:15px;margin:8px 0;font-weight:800}
-  .ord .ok p{margin:0 0 7px;font-size:14.5px}
-  .ord .err{display:none;background:#fdecec;border:1px solid #f3c2c2;color:#8a2b2b;border-radius:14px;padding:14px;margin:12px 0 0;font-size:14px}
-  header.top .cta{background:var(--green,#1f4a37);color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px}
 </style>
 <div class="qg-in">
   <div class="qg-brand"><span class="qg-dot" aria-hidden="true"></span>مسار — مجموعة مواقع</div>
@@ -275,7 +355,6 @@
   </div>
 </div>
 </footer>
-
-
+<script src="orders.js"></script>
 </body>
 </html>
