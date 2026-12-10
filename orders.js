@@ -124,11 +124,11 @@
         },
         body: JSON.stringify({
           ref: ref,
-          contact: String(d.contact).slice(0, 120),
           governorate: d.governorate || null,
           size: d.size || null,
           color: d.color || null,
-          notes: d.notes || null,
+          /* الجدول مفيهوش عمود للتواصل، فبنكتبه في الملاحظات مع الطلب */
+          notes: [(d.notes || '').trim(), 'contact: ' + String(d.contact).slice(0, 120)].filter(Boolean).join(' · '),
           shipping: num(document.getElementById('sumShip')),
           total: num(document.getElementById('sumTotal'))
         })
