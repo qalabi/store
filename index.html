@@ -36,7 +36,7 @@
   .gallery .cap{padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
   .thumbs{display:flex;gap:10px;padding:10px 14px 14px}
   .thumbs figure{margin:0;flex:1;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-  .thumbs img{aspect-ratio:1/1;object-fit:cover}
+  .thumbs img{aspect-ratio:1/1;object-fit:cover}.thumbs img.fit{object-fit:contain;background:#fff}
   .thumbs figcaption{font-size:11.5px;color:var(--muted);padding:6px 8px;text-align:center}
   h1{font-size:32px;line-height:1.35;margin:0 0 6px}
   .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
@@ -147,7 +147,7 @@
       <div class="cap">دي معاينة حقيقية للهودي بطبعة نَسيج من مورّد الطباعة: الشعار كبير على الضهر، ونسخة صغيرة على الصدر. المعاينة على اللون الرملي، والطبعة بتتطبع بلون واحد على اللون اللي تختاره.</div>
       <div class="thumbs">
         <figure><img src="assets/p/hoodie-front-700b.jpg" alt="الهودي من قدام وعليه الشعار الصغير على الصدر" data-alt-en="The hoodie from the front with the small chest logo" width="700" height="700"><figcaption>من قدام</figcaption></figure>
-        <figure><img src="assets/p/print-back-700.png" alt="ملف الطبعة قبل الطباعة" data-alt-en="The print file before printing" width="700" height="840"><figcaption>ملف الطبعة قبل الطباعة</figcaption></figure>
+        <figure><img class="fit" src="assets/p/print-back-700.png" alt="ملف الطبعة قبل الطباعة" data-alt-en="The print file before printing" width="700" height="840"><figcaption>ملف الطبعة قبل الطباعة</figcaption></figure>
       </div>
     </div>
 
