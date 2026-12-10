@@ -1,0 +1,111 @@
+// -*- coding: utf-8 -*-
+// نَسيج — طلبات التيشيرت والكاب: نفس مسار الهودي (بريد + قاعدة بيانات)
+(function () {
+  'use strict';
+  var SB = 'https://looepytttvyowhtenmnp.supabase.co';
+  var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
+  var FORMKEY = '8169150d-bd31-4844-a226-1fa0f63580bf';
+  var PRICES = { tee: { us: 29.90, eu: 29.90, row: 35.90 }, cap: { us: 34.90, eu: 34.90, row: 41.90 } };
+  var NAMES = { tee: { ar: 'تيشيرت نَسيج', en: 'NASEEJ tee' }, cap: { ar: 'كاب نَسيج مطرز', en: 'NASEEJ embroidered cap' } };
+  var REGIONS = [
+    { code: 'us', ar: 'الولايات المتحدة', en: 'United States' },
+    { code: 'eu', ar: 'أوروبا', en: 'Europe' },
+    { code: 'row', ar: 'باقي العالم', en: 'Rest of world' }
+  ];
+  function money(n) { return '$' + Number(n).toFixed(2); }
+  function isEn() { return window.NWL_LANG === 'en'; }
+  function makeRef() {
+    var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', r, i;
+    try { r = crypto.getRandomValues(new Uint8Array(6)); }
+    catch (e) { r = []; for (i = 0; i < 6; i++) r.push(Math.floor(Math.random() * 256)); }
+    for (i = 0; i < 6; i++) s += a[r[i] % a.length];
+    return 'NWL-' + s;
+  }
+  function labelOptions() {
+    document.querySelectorAll('form.pform select[name=region] option').forEach(function (o) {
+      o.textContent = isEn() ? o.getAttribute('data-en') : o.getAttribute('data-ar');
+    });
+  }
+  var btn = document.getElementById('langBtn');
+  if (btn) btn.addEventListener('click', function () { setTimeout(labelOptions, 0); });
+
+  document.querySelectorAll('form.pform').forEach(function (form) {
+    var prod = form.getAttribute('data-product');
+    var sel = form.querySelector('select[name=region]');
+    if (sel && sel.options.length === 0) {
+      REGIONS.forEach(function (r) {
+        var o = document.createElement('option');
+        o.value = r.code; o.textContent = r.ar;
+        o.setAttribute('data-ar', r.ar); o.setAttribute('data-en', r.en);
+        sel.appendChild(o);
+      });
+    }
+    var total = form.querySelector('.ptotal');
+    function refresh() {
+      var c = (sel && sel.value) || 'us';
+      var p = (PRICES[prod] || {})[c] || 0;
+      if (total) total.textContent = money(p);
+    }
+    if (sel) sel.addEventListener('change', refresh);
+    refresh();
+
+    var ok = form.querySelector('.ok'), err = form.querySelector('.err');
+    form.addEventListener('submit', function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var d = new FormData(form);
+      var get = function (k) { return (d.get(k) || '').toString(); };
+      if (!get('contact').trim()) {
+        if (err) { err.style.display = 'block'; }
+        return;
+      }
+      var c = get('region') || 'us';
+      var price = (PRICES[prod] || {})[c] || 0;
+      var name = NAMES[prod] ? NAMES[prod].ar : prod;
+      var ref = makeRef();
+      var payload = {
+        access_key: FORMKEY,
+        subject: 'طلب ' + name + ' — نَسيج',
+        'المنتج': name,
+        'وسيلة التواصل': get('contact'),
+        'المنطقة': c,
+        'المقاس': get('size') || '-',
+        'اللون': get('color') || '-',
+        'ملاحظات': get('notes') || '-',
+        'الإجمالي': money(price)
+      };
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (sent) {
+        if (!sent) { if (err) err.style.display = 'block'; return; }
+        fetch(SB + '/rest/v1/nawl_orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'return=minimal'
+          },
+          body: JSON.stringify({
+            ref: ref,
+            region: c,
+            size: get('size') || null,
+            color: get('color') || null,
+            notes: [(get('notes') || '').trim(), 'product: ' + prod, 'contact: ' + get('contact').slice(0, 120)].filter(Boolean).join(' · '),
+            shipping: null,
+            total: price
+          })
+        }).catch(function () {});
+        if (err) err.style.display = 'none';
+        if (ok) {
+          ok.style.display = 'block';
+          var p = document.createElement('div');
+          p.style.cssText = 'margin-top:10px;font-size:15px;opacity:.9';
+          p.textContent = (isEn() ? 'Order number: ' : 'رقم طلبك: ') + ref;
+          ok.appendChild(p);
+        }
+        var b = form.querySelector('button.order');
+        if (b) { b.disabled = true; b.textContent = isEn() ? 'Request received' : 'وصلنا طلبك'; }
+      });
+    });
+  });
+})();
