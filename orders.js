@@ -20,6 +20,13 @@
     return isNaN(n) ? null : n;
   }
 
+  function money(el) {
+    if (!el) return null;
+    var t = (el.textContent || '').replace(/[^0-9.]/g, '');
+    var n = parseFloat(t);
+    return isNaN(n) ? null : n;
+  }
+
   function makeRef() {
     var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', r, i;
     try { r = crypto.getRandomValues(new Uint8Array(6)); }
@@ -124,13 +131,14 @@
         },
         body: JSON.stringify({
           ref: ref,
-          region: d.region || null,
+          /* الأعمدة في الجدول: phone وgovernorate وtotal (مفيش region ولا contact) */
+          phone: d.contact ? String(d.contact).slice(0, 160) : null,
+          governorate: d.region || null,
           size: d.size || null,
           color: d.color || null,
-          /* الجدول مفيهوش عمود للتواصل، فبنكتبه في الملاحظات مع الطلب */
-          notes: [(d.notes || '').trim(), 'contact: ' + String(d.contact).slice(0, 120)].filter(Boolean).join(' · '),
-          shipping: num(document.getElementById('sumShip')),
-          total: num(document.getElementById('sumTotal'))
+          notes: (d.notes || '').trim() || null,
+          shipping: 0,
+          total: money(document.getElementById('sumTotal'))
         })
       }).catch(function () {});
     }).catch(function () { fail(); });

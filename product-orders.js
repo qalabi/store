@@ -87,11 +87,12 @@
           },
           body: JSON.stringify({
             ref: ref,
-            region: c,
+            phone: get('contact') ? get('contact').slice(0, 160) : null,
+            governorate: c,
             size: get('size') || null,
             color: get('color') || null,
-            notes: [(get('notes') || '').trim(), 'product: ' + prod, 'contact: ' + get('contact').slice(0, 120)].filter(Boolean).join(' · '),
-            shipping: null,
+            notes: [(get('notes') || '').trim(), 'product: ' + prod].filter(Boolean).join(' · ') || null,
+            shipping: 0,
             total: price
           })
         }).catch(function () {});

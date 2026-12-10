@@ -626,7 +626,7 @@ Object.assign(EN2AR, Object.keys(EXTRA).reduce(function(o,k){o[EXTRA[k]]=k;retur
         if (!el) return;
         if (el instanceof RadioNodeList || el.length && el[0] && el[0].type === "radio") {
           for (var i = 0; i < el.length; i++) if (el[i].value === d[k]) el[i].checked = true;
-        } else if (d[k]) el.value = d[k];
+        } else if (d[k]) { if (el.tagName === "SELECT" && !Array.prototype.some.call(el.options, function (o) { return o.value === d[k]; })) { } else { el.value = d[k]; } }
       });
     } catch (e) {}
     function save() {
