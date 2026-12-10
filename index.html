@@ -82,6 +82,14 @@
   .set-pics img{max-width:100%;max-height:100%;width:auto;height:auto}
   .set-pics figcaption{font-size:10px;color:var(--muted);padding:6px 4px;text-align:center;line-height:1.45;border-top:1px solid var(--line);min-height:46px;display:flex;align-items:center;justify-content:center}
   .set-pics figcaption a{color:inherit}
+  #catalog,#sets{scroll-margin-top:78px}
+  .catalog-link{color:var(--green);text-underline-offset:3px;font-weight:700}
+  .catalog-jump{display:inline-block;margin-top:12px;font-size:14px}
+  .catalog-grid{margin-top:14px}
+  .catalog-card>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--card)}
+  .catalog-card:first-child>img{object-fit:contain}
+  .catalog-status{color:#754b13;font-size:14px}
+  .catalog-sizes{margin:0;color:var(--muted);font-size:14px}
   .set-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
   .set-body h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .set-pieces{margin:0;font-size:14px;color:#33302a;flex:1}
@@ -132,6 +140,7 @@
 
 <div class="stickybar" id="stickyBar" hidden><span id="stickyPrice">١٬١٩٠ ج.م · شامل الطبعة</span><a href="#order" data-en="Order">اطلب</a></div>
 <div class="wrap">
+  <a href="#catalog" class="catalog-jump catalog-link" data-en="Browse the NASEEJ catalogue">شوف كتالوج نَسيج</a>
   <div class="hero">
     <div class="gallery">
       <div class="main"><img src="assets/p/hero-900.jpg" fetchpriority="high" decoding="async" alt="هودي أوفر سايز أبيض مطبوع، صورة المنتج الحقيقية" width="760" height="760"></div>
@@ -201,6 +210,62 @@
   </div>
 
 
+  <section id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title" data-en="NASEEJ catalogue">كتالوج نَسيج</h2>
+    <p class="lead" data-en="The oversized hoodie is the only piece you can request right now. The other images are design mockups. Prices and sizes will be confirmed before release.">الهودي الأوفر سايز هو القطعة الوحيدة اللي تقدر تطلبها دلوقتي. باقي الصور معاينات للتصاميم، والأسعار والمقاسات هتتحدد قبل الإتاحة.</p>
+    <a href="#sets" class="catalog-link" data-en="View the three sets">عرض الأطقم الثلاثة</a>
+    <div class="sets catalog-grid">
+      <article class="set catalog-card">
+        <img src="assets/p/hero-900.jpg" alt="صورة الهودي الأوفر سايز" data-alt-en="Oversized hoodie product photo" width="760" height="760" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Oversized baroque-print hoodie">هودي أوفر سايز بطبعة باروك</h3><p class="set-price" data-en="1,190 EGP">١٬١٩٠ ج.م</p><p class="catalog-sizes" data-en="Sizes: S · M · L · XL · 2XL">المقاسات: S · M · L · XL · 2XL</p><a href="#order" class="catalog-link" data-en="View hoodie and order">تفاصيل وطلب الهودي</a></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/eb20f9cf09.jpg" alt="هودي زيب رمادي مغسول" data-alt-en="Washed grey zip hoodie" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Washed grey zip hoodie">هودي زيب رمادي مغسول</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/e07abc1910.jpg" alt="هودي أخضر بنقشة باروك" data-alt-en="Sage green baroque hoodie" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Sage green baroque hoodie">هودي أخضر بنقشة باروك</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/9a45775158.jpg" alt="جاكيت فارسيتي بنجمة" data-alt-en="Star varsity jacket" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Star varsity jacket">جاكيت فارسيتي بنجمة</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/dfe0df10e0.jpg" alt="تيشيرت بيج بتطريز نجمة" data-alt-en="Beige embroidered-star tee" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Beige embroidered-star tee">تيشيرت بيج بتطريز نجمة</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/3683f14d1f.jpg" alt="هودي زيب عنابي بأكمام بيزلي" data-alt-en="Burgundy paisley zip hoodie" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Burgundy paisley zip hoodie">هودي زيب عنابي بأكمام بيزلي</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/8d1b4aeed8.jpg" alt="جاكيت جينز بنقشة توال" data-alt-en="Toile denim jacket" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Toile denim jacket">جاكيت جينز بنقشة توال</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/600cd969eb.jpg" alt="كارديجان تريكو بتطريز ورد" data-alt-en="Floral embroidered knit cardigan" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Floral embroidered knit cardigan">كارديجان تريكو بتطريز ورد</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/ec4919193c.jpg" alt="سويتر جاكار ببطة" data-alt-en="Duck jacquard sweater" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Duck jacquard sweater">سويتر جاكار ببطة</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/984b9a7014.jpg" alt="جينز أسود بتطريز زهر الكرز" data-alt-en="Black cherry-blossom embroidered jeans" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Black cherry-blossom embroidered jeans">جينز أسود بتطريز زهر الكرز</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/f1317ca609.jpg" alt="جاكيت شيربا بطبعة سحاب" data-alt-en="Cloud-print sherpa jacket" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Cloud-print sherpa jacket">جاكيت شيربا بطبعة سحاب</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+      <article class="set catalog-card">
+        <img src="images/8c41be3e48.jpg" alt="شورت تابستري برباط" data-alt-en="Drawstring tapestry shorts" width="800" height="1000" loading="lazy" decoding="async">
+        <div class="set-body"><h3 data-en="Drawstring tapestry shorts">شورت تابستري برباط</h3><strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p></div>
+      </article>
+    </div>
+  </section>
+
   <section id="why">
     <h2 data-en="Why NASEEJ">ليه نَسيج</h2>
     <p class="lead" data-en="Six things you can check yourself on this page before you order.">ستة حاجات تقدر تتأكد منها بنفسك في الصفحة دي قبل ما تطلب.</p>
@@ -215,35 +280,35 @@
   </section>
 
   <section id="sets">
-    <h2>أطقم</h2>
-    <p style="color:var(--muted);font-size:14.5px;margin-top:-6px">تلات أطقم بتتجهز دلوقتي. كل طقم قطعتين، وبيتعمل بعد الطلب زي الهودي. السعر والمقاسات بيتحددوا قبل ما الطقم ينزل.</p>
+    <h2 data-en="Outfit sets">الأطقم</h2>
+    <p class="lead" data-en="Three two-piece sets. Prices and sizes will be confirmed before release.">٣ أطقم من قطعتين. السعر والمقاسات بيتحددوا قبل ما الأطقم تنزل.</p>
     <div class="sets">
       <article class="set">
-        <div class="set-pics"><figure><div class="ph"><img src="assets/p/set1a-480.jpg" alt="ويندبريكر بيج مفرود على أرضية رمادية" loading="lazy" width="480" height="421"></div><figcaption>Ingolfson · ملكية عامة · <a href="https://commons.wikimedia.org/wiki/File:Windbreaker_Jacket,_Hood_Outside.jpg" target="_blank" rel="noopener">المصدر</a></figcaption></figure><figure><div class="ph"><img src="assets/p/set1b-480.jpg" alt="بنطلون كارجو أخضر على علاقة" loading="lazy" width="480" height="722"></div><figcaption>Ocdp · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Cargo_pants_001.jpg" target="_blank" rel="noopener">المصدر</a></figcaption></figure></div>
+        <div class="set-pics"><figure><div class="ph"><img src="assets/p/set1a-480.jpg" alt="ويندبريكر بيج مفرود على أرضية رمادية" data-alt-en="Beige windbreaker laid flat" loading="lazy" width="480" height="421"></div><figcaption>Ingolfson · ملكية عامة · <a href="https://commons.wikimedia.org/wiki/File:Windbreaker_Jacket,_Hood_Outside.jpg" target="_blank" rel="noopener" data-en="Source">المصدر</a></figcaption></figure><figure><div class="ph"><img src="assets/p/set1b-480.jpg" alt="بنطلون كارجو أخضر على علاقة" data-alt-en="Green cargo trousers on a hanger" loading="lazy" width="480" height="722"></div><figcaption>Ocdp · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Cargo_pants_001.jpg" target="_blank" rel="noopener" data-en="Source">المصدر</a></figcaption></figure></div>
         <div class="set-body">
-          <h3>طقم ويندبريكر<span class="badge">قيد التجهيز</span></h3>
-          <p class="set-pieces">ويندبريكر خفيف بلون بيج، الهود بيتخبى في الرقبة، + بنطلون كارجو أخضر بجيوب على الجناب.</p>
-          <p class="set-price">السعر لسه<span>بيتحدد قبل ما الطقم ينزل</span></p>
+          <h3 data-en="Windbreaker set">طقم ويندبريكر</h3>
+          <p class="set-pieces" data-en="Light beige windbreaker with a stowaway hood and green cargo trousers.">ويندبريكر خفيف بلون بيج، الهود بيتخبى في الرقبة، + بنطلون كارجو أخضر بجيوب على الجناب.</p>
+          <strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p>
         </div>
       </article>
       <article class="set">
-        <div class="set-pics"><figure><div class="ph"><img src="assets/p/set2a-480.jpg" alt="تيشيرت أسود بأكمام قصيرة على مانيكان" loading="lazy" width="480" height="717"></div><figcaption>Museum Rotterdam · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:T-shirt,_zwart,_ronde_hals_met_korte_mouwen_en_opdruk_%E2%80%9C5314%E2%80%9D,_objectnr_86891.JPG" target="_blank" rel="noopener">المصدر</a></figcaption></figure><figure><div class="ph"><img src="assets/p/set2b-480.jpg" alt="بنطلون أسود واسع على خلفية رمادية" loading="lazy" width="480" height="717"></div><figcaption>HAVEP / Museum Rotterdam · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Zwarte_werkbroek_PCM,_objectnr_27265-2.JPG" target="_blank" rel="noopener">المصدر</a></figcaption></figure></div>
+        <div class="set-pics"><figure><div class="ph"><img src="assets/p/set2a-480.jpg" alt="تيشيرت أسود بأكمام قصيرة على مانيكان" data-alt-en="Black short-sleeve tee on a mannequin" loading="lazy" width="480" height="717"></div><figcaption>Museum Rotterdam · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:T-shirt,_zwart,_ronde_hals_met_korte_mouwen_en_opdruk_%E2%80%9C5314%E2%80%9D,_objectnr_86891.JPG" target="_blank" rel="noopener" data-en="Source">المصدر</a></figcaption></figure><figure><div class="ph"><img src="assets/p/set2b-480.jpg" alt="بنطلون أسود واسع على خلفية رمادية" data-alt-en="Loose black trousers" loading="lazy" width="480" height="717"></div><figcaption>HAVEP / Museum Rotterdam · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Zwarte_werkbroek_PCM,_objectnr_27265-2.JPG" target="_blank" rel="noopener" data-en="Source">المصدر</a></figcaption></figure></div>
         <div class="set-body">
-          <h3>طقم أسود<span class="badge">قيد التجهيز</span></h3>
-          <p class="set-pieces">تيشيرت أسود بأكمام قصيرة وطبعة صغيرة على الصدر، + بنطلون أسود واسع.</p>
-          <p class="set-price">السعر لسه<span>بيتحدد قبل ما الطقم ينزل</span></p>
+          <h3 data-en="Black tee and trousers set">طقم أسود</h3>
+          <p class="set-pieces" data-en="Black short-sleeve tee with a small chest print and loose black trousers.">تيشيرت أسود بأكمام قصيرة وطبعة صغيرة على الصدر، + بنطلون أسود واسع.</p>
+          <strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p>
         </div>
       </article>
       <article class="set">
-        <div class="set-pics"><figure><div class="ph"><img src="assets/p/set3a-480.jpg" alt="جاكيت مطبوع بنقشة هندسية على علاقة" loading="lazy" width="480" height="720"></div><figcaption>JackChanCF · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Cerruti_1881_Jacket.jpg" target="_blank" rel="noopener">المصدر</a></figcaption></figure><figure><div class="ph"><img src="assets/p/set3b-480.jpg" alt="بنطلون كارجو أخضر على علاقة" loading="lazy" width="480" height="722"></div><figcaption>Ocdp · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Cargo_pants_001.jpg" target="_blank" rel="noopener">المصدر</a></figcaption></figure></div>
+        <div class="set-pics"><figure><div class="ph"><img src="assets/p/set3a-480.jpg" alt="جاكيت مطبوع بنقشة هندسية على علاقة" data-alt-en="Geometric-print jacket on a hanger" loading="lazy" width="480" height="720"></div><figcaption>JackChanCF · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Cerruti_1881_Jacket.jpg" target="_blank" rel="noopener" data-en="Source">المصدر</a></figcaption></figure><figure><div class="ph"><img src="assets/p/set3b-480.jpg" alt="بنطلون كارجو أخضر على علاقة" data-alt-en="Green cargo trousers on a hanger" loading="lazy" width="480" height="722"></div><figcaption>Ocdp · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Cargo_pants_001.jpg" target="_blank" rel="noopener" data-en="Source">المصدر</a></figcaption></figure></div>
         <div class="set-body">
-          <h3>طقم جاكيت مطبوع<span class="badge">قيد التجهيز</span></h3>
-          <p class="set-pieces">جاكيت بنقشة هندسية بلونين + بنطلون كارجو أخضر.</p>
-          <p class="set-price">السعر لسه<span>بيتحدد قبل ما الطقم ينزل</span></p>
+          <h3 data-en="Printed jacket set">طقم جاكيت مطبوع</h3>
+          <p class="set-pieces" data-en="Two-tone geometric-print jacket and green cargo trousers.">جاكيت بنقشة هندسية بلونين + بنطلون كارجو أخضر.</p>
+          <strong class="catalog-status" data-en="Coming soon">قريب</strong><p class="catalog-sizes" data-en="Sizes: to be confirmed">المقاسات: لسه ما اتأكدتش</p>
         </div>
       </article>
     </div>
-    <p style="color:var(--muted);font-size:12.5px;margin-top:14px">الصور من ويكيميديا كومنز، وصاحب كل صورة ورخصتها مكتوبين تحتها. الصورة بتوضح شكل القطعة، ومش صورة لقطعة موجودة عندنا دلوقتي.</p>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:14px" data-en="Wikimedia Commons reference photos, not photos of stock. Each image is credited under the photo.">الصور من ويكيميديا كومنز، وصاحب كل صورة ورخصتها مكتوبين تحتها. الصورة بتوضح شكل القطعة، ومش صورة لقطعة موجودة عندنا دلوقتي.</p>
   </section>
 
   <section id="sizes">
@@ -412,6 +477,10 @@
     saved.forEach(function (pair) {
       var el = pair[0], en = el.getAttribute("data-en");
       el.textContent = toEn ? en : pair[1];
+    });
+    document.querySelectorAll("[data-alt-en]").forEach(function (im) {
+      if (!im.hasAttribute("data-alt-ar")) im.setAttribute("data-alt-ar", im.alt);
+      im.alt = im.getAttribute(toEn ? "data-alt-en" : "data-alt-ar");
     });
     var ph = toEn ? PH : PHAR;
     document.querySelectorAll("[placeholder]").forEach(function (el) {
