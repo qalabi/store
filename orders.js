@@ -124,7 +124,7 @@
         },
         body: JSON.stringify({
           ref: ref,
-          governorate: d.governorate || null,
+          region: d.region || null,
           size: d.size || null,
           color: d.color || null,
           /* الجدول مفيهوش عمود للتواصل، فبنكتبه في الملاحظات مع الطلب */

@@ -69,7 +69,7 @@
     <div class="card tbl">
       <table>
         <thead><tr>
-          <th>رقم الطلب</th><th>التاريخ</th><th>الاسم</th><th>الموبايل</th><th>المحافظة</th><th>العنوان</th>
+          <th>رقم الطلب</th><th>التاريخ</th><th>الاسم</th><th>الموبايل</th><th>المنطقة</th><th>العنوان</th>
           <th>المقاس</th><th>اللون</th><th>ملاحظات</th><th>الإجمالي</th><th>الحالة</th><th></th>
         </tr></thead>
         <tbody id="rows"><tr><td colspan="12">بيحمّل…</td></tr></tbody>
@@ -148,7 +148,7 @@
       var fresh = rows.filter(function (r) { return r.status === 'new'; }).length;
       $('stats').innerHTML = '<div class="stat">طلبات <b>' + rows.length + '</b></div>'
         + '<div class="stat">جديدة <b>' + fresh + '</b></div>'
-        + '<div class="stat">إجمالي القيمة <b>' + sum.toLocaleString('ar-EG') + ' ج.م</b></div>';
+        + '<div class="stat">إجمالي القيمة <b>' + sum.toLocaleString('ar-EG') + ' USD</b></div>';
       if (!rows.length) { $('rows').innerHTML = '<tr><td colspan="12">مفيش طلبات لسه.</td></tr>'; return; }
       $('rows').innerHTML = rows.map(function (r) {
         var d = r.created_at ? new Date(r.created_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
@@ -157,12 +157,12 @@
           + '<td style="white-space:nowrap">' + esc(d) + '</td>'
           + '<td>' + esc(r.name) + '</td>'
           + '<td dir="ltr" style="white-space:nowrap"><a href="tel:' + esc(r.phone) + '" style="color:#7cbdf0;text-decoration:none">' + esc(r.phone) + '</a></td>'
-          + '<td>' + esc(r.governorate) + '</td>'
+          + '<td>' + esc(r.region) + '</td>'
           + '<td style="max-width:220px">' + esc(r.address) + '</td>'
           + '<td>' + esc(r.size) + '</td>'
           + '<td>' + esc(r.color) + '</td>'
           + '<td style="max-width:180px">' + esc(r.notes) + '</td>'
-          + '<td style="white-space:nowrap">' + (r.total != null ? Number(r.total).toLocaleString('ar-EG') + ' ج.م' : '—') + '</td>'
+          + '<td style="white-space:nowrap">' + (r.total != null ? Number(r.total).toLocaleString('en-US') + ' USD' : '—') + '</td>'
           + '<td><span class="pill ' + esc(r.status) + '">' + (LABEL[r.status] || esc(r.status)) + '</span></td>'
           + '<td><select class="tiny st" style="width:auto">' + STATUS.map(function (x) {
             return '<option value="' + x + '"' + (x === r.status ? ' selected' : '') + '>' + LABEL[x] + '</option>';
