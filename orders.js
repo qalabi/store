@@ -66,70 +66,73 @@
     } catch (e) {}
   }
 
+  /* رقم الطلب على الشاشة، مع زر نسخ */
+  function showRef(ref) {
+    var ok = document.getElementById('okMsg');
+    if (!ok || document.getElementById('orderRef')) return;
+    var p = document.createElement('div');
+    p.id = 'orderRef';
+    p.style.cssText = 'margin-top:12px;font-size:15px;opacity:.9';
+    p.textContent = (window.NWL_LANG === 'en' ? 'Order number: ' : 'رقم طلبك: ') + ref;
+    ok.appendChild(p);
+    var cp = document.createElement('button');
+    cp.type = 'button';
+    cp.className = 'copyref';
+    cp.textContent = window.NWL_LANG === 'en' ? 'Copy the order number' : 'انسخ رقم الطلب';
+    cp.style.cssText = 'margin-top:10px;background:#1f4a37;color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer';
+    cp.addEventListener('click', function () {
+      var done = function () { cp.textContent = window.NWL_LANG === 'en' ? 'Copied' : 'اتنسخ'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(ref).then(done, done);
+      else done();
+    });
+    ok.appendChild(cp);
+  }
+
+  function fail() {
+    var okEl = document.getElementById('okMsg');
+    var errEl = document.getElementById('errMsg');
+    if (okEl) okEl.style.display = 'none';
+    if (errEl) errEl.style.display = 'block';
+  }
+
+  /* الطلب بيروح على البريد الأول: ده القناة اللي الطلب بيكمل فيها (تأكيد المقاس
+     واللون والشحن، والدفع). قاعدة البيانات بقت نسخة زيادة بس، ولو الجدول رفض
+     الكتابة الطلب مش بيضيع والعميل مش بيشوف رسالة فشل كدب. */
   form.addEventListener('submit', function (e) {
     if (e && e.preventDefault) e.preventDefault();
     if (finished) return;
     var d;
-    try { d = Object.fromEntries(new FormData(form).entries()); } catch (e) { return; }
-    if (!d.name || !d.phone) return;
+    try { d = Object.fromEntries(new FormData(form).entries()); } catch (err) { return; }
+    if (!d.contact) return;
     var ref = makeRef();
-    var body = {
-      ref: ref,
-      name: String(d.name).slice(0, 120),
-      phone: String(d.phone).slice(0, 40),
-      governorate: d.governorate || null,
-      address: d.address || null,
-      size: d.size || null,
-      color: d.color || null,
-      notes: d.notes || null,
-      shipping: num(document.getElementById('sumShip')),
-      total: num(document.getElementById('sumTotal'))
-    };
-    fetch(SB + '/rest/v1/nawl_orders', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: KEY,
-        Authorization: 'Bearer ' + KEY,
-        Prefer: 'return=minimal'
-      },
-      body: JSON.stringify(body)
-    }).then(function (r) {
-      if (!r.ok) throw new Error('db ' + r.status);
+
+    var sending = window.NWL_EMAIL ? window.NWL_EMAIL(d) : Promise.resolve(false);
+    sending.then(function (sent) {
+      if (!sent) { fail(); return; }
       finished = true;
       lockSuccess();
-      var ok = document.getElementById('okMsg');
-      if (ok && !document.getElementById('orderRef')) {
-        var p = document.createElement('div');
-        p.id = 'orderRef';
-        p.style.cssText = 'margin-top:12px;font-size:15px;opacity:.9';
-        p.textContent = (window.NWL_LANG === 'en' ? 'Order number: ' : 'رقم طلبك: ') + ref;
-        ok.appendChild(p);
-        /* زر نسخ رقم الطلب: العميل بيحتفظ بيه من غير ما يحدد النص بإيده */
-        var cp = document.createElement('button');
-        cp.type = 'button';
-        cp.className = 'copyref';
-        cp.textContent = window.NWL_LANG === 'en' ? 'Copy the order number' : 'انسخ رقم الطلب';
-        cp.style.cssText = 'margin-top:10px;background:#1f4a37;color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer';
-        cp.addEventListener('click', function () {
-          var done = function () { cp.textContent = window.NWL_LANG === 'en' ? 'Copied' : 'اتنسخ'; };
-          if (navigator.clipboard) navigator.clipboard.writeText(ref).then(done, done);
-          else done();
-        });
-        ok.appendChild(cp);
-      }
-      if (window.NWL_DRAFT_CLEAR) { try { window.NWL_DRAFT_CLEAR(); } catch (e) {} }
+      showRef(ref);
+      if (window.NWL_DRAFT_CLEAR) { try { window.NWL_DRAFT_CLEAR(); } catch (err) {} }
       holdSuccess();
-      /* الإيميل نسخة زيادة بس، وبيتبعت بعد ما الطلب يتسجل بنجاح.
-         لو البريد رفض، العميل مش بيشوف حاجة: نتيجته ظهرت خلاص. */
-      if (window.NWL_EMAIL) { try { window.NWL_EMAIL(d); } catch (errMail) {} }
-    }).catch(function () {
-      /* التسجيل فشل: مفيش طلب ومفيش إيميل، والعميل لازم يشوف إن الطلب ما تمش. */
-      if (finished || saved) return;
-      var okEl = document.getElementById('okMsg');
-      var errEl = document.getElementById('errMsg');
-      if (okEl) okEl.style.display = 'none';
-      if (errEl) errEl.style.display = 'block';
-    });
+      fetch(SB + '/rest/v1/nawl_orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: KEY,
+          Authorization: 'Bearer ' + KEY,
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({
+          ref: ref,
+          contact: String(d.contact).slice(0, 120),
+          governorate: d.governorate || null,
+          size: d.size || null,
+          color: d.color || null,
+          notes: d.notes || null,
+          shipping: num(document.getElementById('sumShip')),
+          total: num(document.getElementById('sumTotal'))
+        })
+      }).catch(function () {});
+    }).catch(function () { fail(); });
   });
 })();
