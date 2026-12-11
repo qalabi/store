@@ -327,6 +327,10 @@
     syncForms();
     convertAll();
     renderNote();
+    if (typeof window.NWL_REFRESH === 'function') {
+      try { window.NWL_REFRESH(); } catch (e) {}
+      convertAll();
+    }
     var sel = document.getElementById('fxSel');
     if (sel && sel.value !== state.cur) sel.value = state.cur;
     setTimeout(function () {
