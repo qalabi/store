@@ -41,10 +41,34 @@
     EG: 'USD'   // مفيش جنيه مصري على المتجر: العميل المصري يشوف الدولار
   };
 
+  var EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT',
+            'LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];
+
+  function detectCountry() {
+    var langs = [];
+    try {
+      if (navigator.languages && navigator.languages.length) langs = navigator.languages.slice();
+      if (navigator.language) langs.push(navigator.language);
+    } catch (e) {}
+    for (var i = 0; i < langs.length; i++) {
+      var m = String(langs[i]).toUpperCase().match(/[-_]([A-Z]{2})\b/);
+      if (m) return m[1];
+    }
+    return '';
+  }
+
+  function regionFor(cc) {
+    if (!cc) return '';
+    if (cc === 'US') return 'us';
+    if (EU.indexOf(cc) > -1) return 'eu';
+    return 'row';
+  }
+
   var LIST = ['USD', 'EUR', 'GBP', 'SAR', 'AED', 'QAR', 'KWD', 'CAD', 'AUD', 'TRY',
               'JPY', 'INR', 'SEK', 'NOK', 'DKK', 'CHF', 'PLN', 'BRL', 'MXN', 'ZAR'];
 
-  var state = { rates: null, at: 0, cur: 'USD', busy: false };
+  var state = { rates: null, at: 0, cur: 'USD', busy: false, region: '', rendering: false };
+  var REGION_KEY = 'naseej-region';
   var observer = null;
 
   function isEn() { return window.NWL_LANG === 'en'; }
@@ -196,6 +220,61 @@
     }
   }
 
+  function regionPrice(el) {
+    var r = state.region || 'us';
+    return el.getAttribute('data-usd-' + r) || el.getAttribute('data-usd-us');
+  }
+
+  function rewriteRegionPrices() {
+    var els = document.querySelectorAll('[data-usd-us]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var v = regionPrice(el);
+      if (!v) continue;
+      var tn = el.firstChild;
+      if (!tn || tn.nodeType !== 3) { tn = document.createTextNode(''); el.insertBefore(tn, el.firstChild); }
+      var txt = tn.nodeValue || '';
+      if (/\$[\d.,]+/.test(txt)) tn.nodeValue = txt.replace(/\$[\d.,]+/, '$' + v);
+      else tn.nodeValue = '$' + v + ' ' + txt;
+    }
+  }
+
+  function regionLabel() {
+    if (state.region === 'us') return t('الولايات المتحدة', 'the United States');
+    if (state.region === 'eu') return t('أوروبا', 'Europe');
+    if (state.region === 'row') return t('باقي العالم', 'the rest of the world');
+    return '';
+  }
+
+  function syncForms() {
+    if (!state.region) return;
+    var sels = document.querySelectorAll('form.pform select[name=region]');
+    for (var i = 0; i < sels.length; i++) {
+      var s2 = sels[i];
+      if (s2.getAttribute('data-fx-set') === '1') continue;
+      s2.setAttribute('data-fx-set', '1');
+      if (s2.value !== state.region) {
+        s2.value = state.region;
+        s2.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+
+  function wireFormRegions() {
+    var sels = document.querySelectorAll('form.pform select[name=region]');
+    for (var i = 0; i < sels.length; i++) {
+      if (sels[i].getAttribute('data-fx-wired') === '1') continue;
+      sels[i].setAttribute('data-fx-wired', '1');
+      sels[i].addEventListener('change', function () {
+        var v = this.value;
+        if (!v) return;
+        state.region = v;
+        try { localStorage.setItem(REGION_KEY, v); } catch (e) {}
+        render();
+      });
+    }
+  }
+
   function renderNote() {
     var el = document.getElementById('fxNote');
     if (!el) return;
@@ -210,21 +289,31 @@
     }
     var d = state.at ? new Date(state.at) : null;
     var when = d ? d.toLocaleDateString(isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'long' }) : '';
+    var reg = regionLabel();
     el.textContent = t(
-      'التحويل من الدولار بسعر ' + when + ' · السعر النهائي والدفع بالدولار الأمريكي.',
-      'Converted from USD at the ' + when + ' rate · the final price and payment are in US dollars.'
+      (reg ? 'الأسعار المعروضة لـ' + reg + ' · ' : '') +
+        'التحويل من الدولار بسعر ' + when + ' · السعر النهائي والدفع بالدولار الأمريكي.',
+      (reg ? 'Prices shown for ' + reg + ' · ' : '') +
+        'converted from USD at the ' + when + ' rate · the final price and payment are in US dollars.'
     );
   }
 
   function render() {
+    state.rendering = true;
     if (observer) observer.disconnect();
+    clearFx();
+    rewriteRegionPrices();
     convertAll();
     renderNote();
+    syncForms();
     var sel = document.getElementById('fxSel');
     if (sel && sel.value !== state.cur) sel.value = state.cur;
-    if (observer && document.body) {
-      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-    }
+    setTimeout(function () {
+      state.rendering = false;
+      if (observer && document.body) {
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+    }, 40);
   }
 
   function buildUi() {
@@ -266,8 +355,12 @@
 
   function start() {
     state.cur = guessCur();
+    var storedRegion = '';
+    try { storedRegion = localStorage.getItem(REGION_KEY) || ''; } catch (e) {}
+    state.region = storedRegion || regionFor(detectCountry());
     loadCache();
     buildUi();
+    wireFormRegions();
     render();
     var fresh = state.rates && (Date.now() - state.at) < TTL;
     if (!fresh) fetchRates();
@@ -278,6 +371,7 @@
     if (lb) lb.addEventListener('click', function () { setTimeout(render, 60); });
     if (document.body) {
       observer = new MutationObserver(function () {
+        if (state.rendering) return;
         if (observer) observer.disconnect();
         convertAll();
         if (observer) observer.observe(document.body, { childList: true, subtree: true, characterData: true });
