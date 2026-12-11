@@ -233,11 +233,16 @@
       if (!v) continue;
       var stale = el.querySelectorAll('span.fxpair,span.fx');
       for (var k = stale.length - 1; k >= 0; k--) { if (stale[k].parentNode) stale[k].parentNode.removeChild(stale[k]); }
-      var tn = el.firstChild;
-      if (!tn || tn.nodeType !== 3) { tn = document.createTextNode(''); el.insertBefore(tn, el.firstChild); }
-      var txt = tn.nodeValue || '';
-      if (/\$[\d.,]+/.test(txt)) tn.nodeValue = txt.replace(/\$[\d.,]+/, '$' + v);
-      else tn.nodeValue = '$' + v + ' ' + txt;
+      var done = false;
+      for (var c = 0; c < el.childNodes.length; c++) {
+        var tn = el.childNodes[c];
+        if (!tn || tn.nodeType !== 3) continue;
+        var txt = tn.nodeValue || '';
+        if (/\$[\d.,]+/.test(txt)) { tn.nodeValue = txt.replace(/\$[\d.,]+/g, '$' + v); done = true; }
+      }
+      if (!done) {
+        el.insertBefore(document.createTextNode('$' + v + ' '), el.firstChild);
+      }
     }
   }
 
