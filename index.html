@@ -497,7 +497,7 @@
     return r ? r.price : CFG.priceUS;
   }
   function refresh(){
-    const code = gov.value || "us";
+    const code = (window.NWL_REGION || gov.value || "us");
     const price = priceFor(code);
     document.getElementById("sumItem").textContent = money(price);
     document.getElementById("sumShip").textContent = window.NWL_LANG === "en" ? "Included" : "مشمول";
@@ -612,7 +612,10 @@ Object.assign(EN2AR, Object.keys(EXTRA).reduce(function(o,k){o[EXTRA[k]]=k;retur
     swapText(next === "en");
     try { localStorage.setItem("nwl-lang", next); } catch (e) {}
     var sp = document.getElementById("stickyPrice");
-    if (sp) sp.textContent = next === "en" ? "$49.90 · shipping included" : "$49.90 · شامل الشحن";
+    if (sp) {
+      var rcode = window.NWL_REGION || ((document.getElementById("gov") || {}).value) || "us";
+      sp.textContent = money(priceFor(rcode)) + (next === "en" ? " · shipping included" : " · شامل الشحن");
+    }
     var govSel = document.getElementById("gov");
     if (govSel) {
       for (var gi = 0; gi < govSel.options.length; gi++) {

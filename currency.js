@@ -255,11 +255,10 @@
 
   function syncForms() {
     if (!state.region) return;
-    var sels = document.querySelectorAll('form.pform select[name=region]');
+    var sels = document.querySelectorAll('form select[name=region]');
     for (var i = 0; i < sels.length; i++) {
       var s2 = sels[i];
-      if (s2.getAttribute('data-fx-set') === '1') continue;
-      s2.setAttribute('data-fx-set', '1');
+      if (!s2.options || !s2.options.length) continue;
       if (s2.value !== state.region) {
         s2.value = state.region;
         s2.dispatchEvent(new Event('change', { bubbles: true }));
@@ -268,7 +267,7 @@
   }
 
   function wireFormRegions() {
-    var sels = document.querySelectorAll('form.pform select[name=region]');
+    var sels = document.querySelectorAll('form select[name=region]');
     for (var i = 0; i < sels.length; i++) {
       if (sels[i].getAttribute('data-fx-wired') === '1') continue;
       sels[i].setAttribute('data-fx-wired', '1');
@@ -307,6 +306,7 @@
 
   function render() {
     state.rendering = true;
+    window.NWL_REGION = state.region || 'us';
     if (observer) observer.disconnect();
     clearFx();
     rewriteRegionPrices();
