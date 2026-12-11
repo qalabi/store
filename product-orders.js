@@ -5,8 +5,8 @@
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
   var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
   var FORMKEY = '8169150d-bd31-4844-a226-1fa0f63580bf';
-  var PRICES = { tee: { us: 29.90, eu: 29.90, row: 35.90 }, cap: { us: 34.90, eu: 34.90, row: 41.90 } };
-  var NAMES = { tee: { ar: 'تيشيرت نَسيج', en: 'NASEEJ tee' }, cap: { ar: 'كاب نَسيج مطرز', en: 'NASEEJ embroidered cap' } };
+  var PRICES = { tee: { us: 29.90, eu: 29.90, row: 35.90 }, cap: { us: 34.90, eu: 34.90, row: 41.90 }, crest: { us: 49.90, eu: 49.90, row: 59.90 } };
+  var NAMES = { tee: { ar: 'تيشيرت نَسيج', en: 'NASEEJ tee' }, cap: { ar: 'كاب نَسيج مطرز', en: 'NASEEJ embroidered cap' }, crest: { ar: 'هودي أوفر سايز بنقشة باروك ناعمة', en: 'Oversized hoodie with a soft baroque crest' } };
   var REGIONS = [
     { code: 'us', ar: 'الولايات المتحدة', en: 'United States' },
     { code: 'eu', ar: 'أوروبا', en: 'Europe' },
