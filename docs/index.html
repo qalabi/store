@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نَسيج — المتجر على store-smpe.netlify.app</title>
+<meta name="description" content="متجر نَسيج اتقال على store-smpe.netlify.app. الصفحة دي بتحوّلك على المتجر.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://store-smpe.netlify.app/">
+<meta http-equiv="refresh" content="0; url=https://store-smpe.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نَسيج — المتجر على store-smpe.netlify.app">
+<meta property="og:url" content="https://store-smpe.netlify.app/">
+<meta property="og:locale" content="ar_AR">
+<meta name="theme-color" content="#0e7c6b">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#101828;--muted:#667085;--line:#e6e8ec;--accent:#0e7c6b;--accent-2:#0b6a5b;--soft:#e8f5f2;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+main{padding:48px 0 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+p{color:var(--muted);margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border-radius:12px;padding:12px 20px;font-weight:700}
+.btn:hover{background:var(--accent-2);color:#fff;text-decoration:none}
+.url{color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:embed;display:inline-block}
+.note{font-size:13px;color:var(--muted);margin:18px 0 0}
+.brand{font-weight:700;font-size:20px;color:var(--ink);margin:0 0 18px;display:flex;align-items:center;gap:8px}
+.brand .logo{color:var(--accent);font-size:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span class="logo">◔</span> نَسيج</div>
+  <div class="card">
+    <h1>المتجر بقى على عنوان واحد</h1>
+    <p>صفحة نَسيج الرسمية هي <span class="url">store-smpe.netlify.app</span>. الصفحة اللي إنت فيها بتحوّلك عليها في ثانية.</p>
+    <p><a class="btn" href="https://store-smpe.netlify.app/">افتح المتجر ←</a></p>
+    <p class="note">لو التحويل ما اشتغلش، دوس الزرار فوق. الصفحة دي مفيش فيها طلب ولا دفع.</p>
+  </div>
+</main>
+<script>
+(function(){
+  try{
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        rs.forEach(function(r){ r.unregister(); });
+      }).catch(function(){});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }).catch(function(){});
+    }
+  }catch(e){}
+  location.replace('https://store-smpe.netlify.app/');
+})();
+</script>
+</body>
+</html>
