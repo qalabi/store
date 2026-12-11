@@ -130,7 +130,7 @@
     var p = node.parentNode;
     while (p && p !== document.body) {
       var tag = p.tagName;
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'OPTION' || tag === 'TEXTAREA' || tag === 'NOSCRIPT') return true;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'OPTION' || tag === 'TEXTAREA' || tag === 'NOSCRIPT' || tag === 'SMALL') return true;
       if (p.id === 'fxSel' || p.id === 'fxNote' || p.className === 'fx') return true;
       p = p.parentNode;
     }
