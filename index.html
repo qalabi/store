@@ -103,6 +103,11 @@
   .hdr-right{display:flex;align-items:center;gap:10px}
   .langbtn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
   .langbtn:hover{border-color:var(--green);color:var(--green)}
+  .fxsel{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 8px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .fxsel:hover{border-color:var(--green);color:var(--green)}
+  .fxnote{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.6}
+  .fx{font-weight:600;color:var(--muted);white-space:nowrap}
+  @media(max-width:520px){.fxsel{font-size:12px;padding:6px 6px}}
   .sizehint{font-weight:500;font-size:12.5px;color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green);margin-inline-start:8px}
   .fitsnap{font-size:12.8px;color:var(--muted);margin:6px 0 0;min-height:18px}
   .lead{color:var(--muted);font-size:14.5px;margin:-6px 0 16px}
@@ -658,6 +663,7 @@ Object.assign(EN2AR, Object.keys(EXTRA).reduce(function(o,k){o[EXTRA[k]]=k;retur
   }
 })();
 </script>
+<script src="currency.js" defer></script>
 <script src="orders.js"></script>
 <script src="product-orders.js"></script>
 <script src="counter.js" defer></script>
