@@ -231,6 +231,8 @@
       var el = els[i];
       var v = regionPrice(el);
       if (!v) continue;
+      var stale = el.querySelectorAll('span.fxpair,span.fx');
+      for (var k = stale.length - 1; k >= 0; k--) { if (stale[k].parentNode) stale[k].parentNode.removeChild(stale[k]); }
       var tn = el.firstChild;
       if (!tn || tn.nodeType !== 3) { tn = document.createTextNode(''); el.insertBefore(tn, el.firstChild); }
       var txt = tn.nodeValue || '';
