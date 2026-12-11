@@ -138,6 +138,12 @@
   }
 
   function clearFx() {
+    var pairs = document.querySelectorAll('span.fxpair');
+    for (var j = 0; j < pairs.length; j++) {
+      var p = pairs[j];
+      var orig = p.getAttribute('data-usd') || '';
+      if (p.parentNode) p.parentNode.replaceChild(document.createTextNode(orig), p);
+    }
     var spans = document.querySelectorAll('span.fx');
     for (var i = 0; i < spans.length; i++) {
       var s = spans[i];
@@ -169,11 +175,17 @@
         var usd = parseFloat(m[1].replace(/,/g, '') + m[2]);
         var conv = money(state.cur, usd);
         if (!conv) break;
-        frag.appendChild(document.createTextNode(text.slice(last, m.index + m[0].length)));
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var pair = document.createElement('span');
+        pair.className = 'fxpair';
+        pair.setAttribute('dir', 'ltr');
+        pair.setAttribute('data-usd', m[0]);
+        pair.appendChild(document.createTextNode(m[0]));
         var span = document.createElement('span');
         span.className = 'fx';
         span.textContent = ' \u2248 ' + conv;
-        frag.appendChild(span);
+        pair.appendChild(span);
+        frag.appendChild(pair);
         last = m.index + m[0].length;
       }
       RE.lastIndex = 0;
