@@ -303,9 +303,9 @@
     if (observer) observer.disconnect();
     clearFx();
     rewriteRegionPrices();
+    syncForms();
     convertAll();
     renderNote();
-    syncForms();
     var sel = document.getElementById('fxSel');
     if (sel && sel.value !== state.cur) sel.value = state.cur;
     setTimeout(function () {
