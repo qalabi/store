@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qalabi.github.io/store/sitemap.xml
+Sitemap: https://store-smpe.netlify.app/sitemap.xml
