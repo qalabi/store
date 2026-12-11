@@ -151,7 +151,7 @@
   <div class="hdr-right"><button class="langbtn" id="langBtn" type="button" aria-label="تبديل اللغة / Switch language"><span id="langBtnTxt">EN</span></button><a class="cta" href="#order" data-en="Order the hoodie">اطلب الهودي</a></div>
 </div></header>
 
-<div class="stickybar" id="stickyBar" hidden><span id="stickyPrice">$49.90 · شامل الشحن</span><a href="#order" data-en="Order">اطلب</a></div>
+<div class="stickybar" id="stickyBar" hidden><span id="stickyPrice" data-usd-us="49.90" data-usd-eu="49.90" data-usd-row="59.90">$49.90 · شامل الشحن</span><a href="#order" data-en="Order">اطلب</a></div>
 <div class="wrap">
   <a href="#catalog" class="catalog-jump catalog-link" data-en="Browse the NASEEJ catalogue">شوف كتالوج نَسيج</a>
   <div class="hero">
@@ -611,11 +611,7 @@ Object.assign(EN2AR, Object.keys(EXTRA).reduce(function(o,k){o[EXTRA[k]]=k;retur
     if (btn) btn.textContent = next === "en" ? "ع" : "EN";
     swapText(next === "en");
     try { localStorage.setItem("nwl-lang", next); } catch (e) {}
-    var sp = document.getElementById("stickyPrice");
-    if (sp) {
-      var rcode = window.NWL_REGION || ((document.getElementById("gov") || {}).value) || "us";
-      sp.textContent = money(priceFor(rcode)) + (next === "en" ? " · shipping included" : " · شامل الشحن");
-    }
+
     var govSel = document.getElementById("gov");
     if (govSel) {
       for (var gi = 0; gi < govSel.options.length; gi++) {

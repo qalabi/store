@@ -304,11 +304,25 @@
     );
   }
 
+  function fixSticky() {
+    var sp = document.getElementById('stickyPrice');
+    if (!sp) return;
+    var label = isEn() ? ' · shipping included' : ' · \u0634\u0627\u0645\u0644 \u0627\u0644\u0634\u062d\u0646';
+    for (var i = 0; i < sp.childNodes.length; i++) {
+      var tn = sp.childNodes[i];
+      if (tn.nodeType !== 3) continue;
+      var v = tn.nodeValue || '';
+      if (v.indexOf('\u00b7') === -1) continue;
+      tn.nodeValue = v.replace(/\s*\u00b7[\s\S]*$/, '') + label;
+    }
+  }
+
   function render() {
     state.rendering = true;
     window.NWL_REGION = state.region || 'us';
     if (observer) observer.disconnect();
     clearFx();
+    fixSticky();
     rewriteRegionPrices();
     syncForms();
     convertAll();
