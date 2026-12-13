@@ -37,8 +37,7 @@
     BR: 'BRL', MX: 'MXN', AR: 'ARS', CL: 'CLP', CO: 'COP', PE: 'PEN',
     SE: 'SEK', NO: 'NOK', DK: 'DKK', CH: 'CHF', PL: 'PLN', CZ: 'CZK', HU: 'HUF', RO: 'RON',
     ZA: 'ZAR', NG: 'NGN', KE: 'KES', MA: 'MAD', DZ: 'DZD', TN: 'TND',
-    IL: 'ILS', RU: 'RUB', UA: 'UAH', KZ: 'KZT',
-    EG: 'USD'   // مفيش جنيه مصري على المتجر: العميل المصري يشوف الدولار
+    IL: 'ILS', RU: 'RUB', UA: 'UAH', KZ: 'KZT'
   };
 
   var EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT',
