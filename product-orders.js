@@ -1,3 +1,38 @@
+/* QFORM — نقطة استقبال طلبات المواقع.
+   كل طلب بيتحفظ في شيت عند صاحب المواقع، وبيوصله بريد من حسابه هو نفسه.
+   مفيش وسيط بريد تالت طرف، فمفيش سبام. */
+var QFORM = (function () {
+  var URL = 'https://script.google.com/macros/s/AKfycbw3fU9VHVd9YzD7nPCxQSh5SZqvLqXXOEkNzSjlmUiDmdhr5C62ba9LsJzamLESYcUy/exec';
+  var T = 'qf-2026-9c41d7b2';
+  function send(site, form, fields) {
+    var f = {}, k;
+    fields = fields || {};
+    for (k in fields) {
+      if (!Object.prototype.hasOwnProperty.call(fields, k)) continue;
+      if (k === 'access_key' || k === 'from_name' || k === 'subject') continue;
+      f[k] = fields[k];
+    }
+    var name = form || fields.subject || 'طلب جديد';
+    return fetch(URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ t: T, site: site, form: name, fields: f })
+    }).then(function (r) {
+      if (!r.ok) return bad(r.status);
+      return r.json().then(function (j) {
+        var ok = !!(j && j.ok);
+        return { ok: ok, status: r.status, json: function () { return Promise.resolve({ success: ok }); } };
+      }, function () {
+        return { ok: true, status: r.status, json: function () { return Promise.resolve({ success: true }); } };
+      });
+    }).catch(function () { return bad(0); });
+  }
+  function bad(status) {
+    return { ok: false, status: status, json: function () { return Promise.resolve({ success: false }); } };
+  }
+  return { send: send };
+})();
+
 // -*- coding: utf-8 -*-
 // نَسيج — طلبات التيشيرت والكاب: نفس مسار الهودي (بريد + قاعدة بيانات)
 (function () {
@@ -73,11 +108,7 @@
         'ملاحظات': get('notes') || '-',
         'الإجمالي': money(price)
       };
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (sent) {
+      QFORM.send('store', null, payload).then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (sent) {
         if (!sent) { if (err) err.style.display = 'block'; return; }
         fetch(SB + '/rest/v1/nawl_orders', {
           method: 'POST',
