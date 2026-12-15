@@ -32,3 +32,13 @@ body{font-family:'Manrope','Alexandria',system-ui,-apple-system,'Segoe UI',sans-
 h1,h2,h3,.brand,.wordmark,.site-name{font-family:'Manrope','Alexandria',system-ui,-apple-system,'Segoe UI',sans-serif}
 header img[src$="brand/mark.svg"],.topbar img[src$="mark.svg"]{height:34px;width:34px}
 
+
+/* ---- header fit (15 Dec 2026) -------------------------------------------
+   The page CSS sets `.brand img{width:min(160px,38vw)}`, which also hits the
+   34px mark and pushes it above the fixed 64px bar. These rules win on
+   specificity and keep the mark and the lockup on one line at every width. */
+header.top .bar{height:auto;min-height:64px;gap:10px}
+header.top .brand{display:flex;align-items:center;gap:10px;min-width:0}
+header.top .brand img{width:auto;height:auto;flex:0 0 auto}
+header.top .brand img[src$="brand/mark.svg"]{width:34px;height:34px}
+header.top .brand img[src$="icons/naseej-logo.png"]{width:min(130px,30vw);height:auto}
