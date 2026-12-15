@@ -113,7 +113,7 @@
     if (!d.contact) return;
     var ref = makeRef();
 
-    var sending = window.NWL_EMAIL ? window.NWL_EMAIL(d) : Promise.resolve(false);
+    var sending = window.NWL_EMAIL ? window.NWL_EMAIL(Object.assign({}, d, { ref: ref })) : Promise.resolve(false);
     sending.then(function (sent) {
       if (!sent) { fail(); return; }
       finished = true;

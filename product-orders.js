@@ -97,12 +97,14 @@ var QFORM = (function () {
       var price = (PRICES[prod] || {})[c] || 0;
       var name = NAMES[prod] ? NAMES[prod].ar : prod;
       var ref = makeRef();
+      var REGION_AR = { us: 'الولايات المتحدة', eu: 'أوروبا', row: 'باقي العالم' };
       var payload = {
         access_key: FORMKEY,
         subject: 'طلب ' + name + ' — نَسيج',
         'المنتج': name,
         'وسيلة التواصل': get('contact'),
-        'المنطقة': c,
+        'المنطقة': (REGION_AR[c] || c) + ' (' + c + ')',
+        'رقم الطلب': ref,
         'المقاس': get('size') || '-',
         'اللون': get('color') || '-',
         'ملاحظات': get('notes') || '-',

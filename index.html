@@ -628,13 +628,17 @@ var QFORM = (function () {
 
   /* مفيش listener على الفورم هنا: الطلب بيتسجل في القاعدة في orders.js،
      والإيميل بيتبعت من هناك بعد نجاح التسجيل بس. النتيجة اللي العميل بيشوفها واحدة. */
+  var REGION_AR = { us: "الولايات المتحدة", eu: "أوروبا", row: "باقي العالم" };
   window.NWL_EMAIL = function (data) {
     if (!data) return Promise.resolve(false);
     const price = priceFor(data.region);
     const payload = {
       access_key: CFG.formKey,
       subject: "طلب هودي — نَسيج",
-      "وسيلة التواصل": data.contact, "المنطقة": data.region,
+      "المنتج": "هودي أوفر سايز مطبوع — شعار نَسيج",
+      "رقم الطلب": data.ref || "-",
+      "وسيلة التواصل": data.contact,
+      "المنطقة": (REGION_AR[data.region] || data.region) + " (" + data.region + ")",
       "المقاس": data.size, "اللون": data.color,
       "ملاحظات": data.notes || "-",
       "الإجمالي": money(price)
