@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://store-smpe.netlify.app/sitemap.xml
+Sitemap: https://naseej.pages.dev/sitemap.xml
