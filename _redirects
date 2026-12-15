@@ -1,0 +1,4 @@
+# Cloudflare Pages strips .html from URLs (308 to the extensionless path).
+# Google Search Console asks for the verification file at its exact .html URL,
+# so serve it there directly with a 200 rewrite.
+/google7c775ba413bc43f8.html /google7c775ba413bc43f8 200
