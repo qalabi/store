@@ -3,3 +3,6 @@
    so the pre-redesign layout is back, with the current colours kept. */
 :root{--paper:#fff;--card:#f4f6f8;--ink:#1a1d21;--line:#dde2e8;--muted:#5b6470;--green:#0b6b4d;--gold:#0b6b4d}
 [hidden]{display:none!important}
+
+/* ===== خط واحد لكل المواقع: IBM Plex Sans Arabic ===== */
+html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div,strong,b,small,label{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif !important}

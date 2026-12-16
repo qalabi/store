@@ -42,3 +42,6 @@ header.top .brand{display:flex;align-items:center;gap:10px;min-width:0}
 header.top .brand img{width:auto;height:auto;flex:0 0 auto}
 header.top .brand img[src$="brand/mark.svg"]{width:34px;height:34px}
 header.top .brand img[src$="icons/naseej-logo.png"]{width:min(130px,30vw);height:auto}
+
+/* ===== خط واحد لكل المواقع: IBM Plex Sans Arabic ===== */
+html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div,strong,b,small,label{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif !important}
