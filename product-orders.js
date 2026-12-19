@@ -40,8 +40,10 @@ var QFORM = (function () {
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
   var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
   var FORMKEY = '8169150d-bd31-4844-a226-1fa0f63580bf';
-  var PRICES = { tee: { us: 29.90, eu: 29.90, row: 35.90 }, cap: { us: 34.90, eu: 34.90, row: 41.90 }, crest: { us: 49.90, eu: 49.90, row: 59.90 } };
-  var NAMES = { tee: { ar: 'تيشيرت نَسيج', en: 'NASEEJ tee' }, cap: { ar: 'كاب نَسيج مطرز', en: 'NASEEJ embroidered cap' }, crest: { ar: 'هودي أوفر سايز بنقشة باروك ناعمة', en: 'Oversized hoodie with a soft baroque crest' } };
+  var PRICES = { hoodie: { us: 49.90, eu: 49.90, row: 49.90 }, cap: { us: 34.90, eu: 34.90, row: 41.90 }, crest: { us: 49.90, eu: 49.90, row: 59.90 } };
+  /* نفس أرقام الشحن اللي في index.html — المكان الوحيد اللي بتتغيّر فيه */
+  var SHIP = { us: 12.90, eu: 12.90, row: 21.90 };
+  var NAMES = { hoodie: { ar: 'هودي أوفر سايز بطبعة شعار نَسيج', en: 'Oversized hoodie with the NASEEJ logo' }, cap: { ar: 'كاب نَسيج مطرز', en: 'NASEEJ embroidered cap' }, crest: { ar: 'هودي أوفر سايز بنقشة باروك ناعمة', en: 'Oversized hoodie with a soft baroque crest' } };
   var REGIONS = [
     { code: 'us', ar: 'الولايات المتحدة', en: 'United States' },
     { code: 'eu', ar: 'أوروبا', en: 'Europe' },
@@ -76,10 +78,15 @@ var QFORM = (function () {
       });
     }
     var total = form.querySelector('.ptotal');
+    var shipEl = form.querySelector('.pship');
+    var priceEl = form.querySelector('.pprice');
     function refresh() {
       var c = (sel && sel.value) || 'us';
       var p = (PRICES[prod] || {})[c] || 0;
-      if (total) total.textContent = money(p);
+      var sh = SHIP[c] || SHIP.us;
+      if (priceEl) priceEl.textContent = money(p);
+      if (shipEl) shipEl.textContent = money(sh);
+      if (total) total.textContent = money(p + sh);
     }
     if (sel) sel.addEventListener('change', refresh);
     refresh();
@@ -95,6 +102,7 @@ var QFORM = (function () {
       }
       var c = get('region') || 'us';
       var price = (PRICES[prod] || {})[c] || 0;
+      var ship = SHIP[c] || SHIP.us;
       var name = NAMES[prod] ? NAMES[prod].ar : prod;
       var ref = makeRef();
       var REGION_AR = { us: 'الولايات المتحدة', eu: 'أوروبا', row: 'باقي العالم' };
@@ -108,7 +116,9 @@ var QFORM = (function () {
         'المقاس': get('size') || '-',
         'اللون': get('color') || '-',
         'ملاحظات': get('notes') || '-',
-        'الإجمالي': money(price)
+        'سعر المنتج': money(price),
+        'الشحن': money(ship),
+        'الإجمالي': money(price + ship)
       };
       QFORM.send('store', null, payload).then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (sent) {
         if (!sent) { if (err) err.style.display = 'block'; return; }
@@ -125,8 +135,8 @@ var QFORM = (function () {
             size: get('size') || null,
             color: get('color') || null,
             notes: [(get('notes') || '').trim(), 'product: ' + prod].filter(Boolean).join(' · ') || null,
-            shipping: 0,
-            total: price
+            shipping: ship,
+            total: price + ship
           })
         }).catch(function () {});
         if (err) err.style.display = 'none';
