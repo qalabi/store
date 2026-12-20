@@ -137,7 +137,7 @@
           size: d.size || null,
           color: d.color || null,
           notes: (d.notes || '').trim() || null,
-          shipping: 0,
+          shipping: window.NWL_SHIP || 0,
           total: money(document.getElementById('sumTotal'))
         })
       }).catch(function () {});
