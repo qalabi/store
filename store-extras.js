@@ -17,6 +17,9 @@
     });
     if (!cells.length) return;
 
+    var note = sec.querySelector('#size-tol');
+    var noteCm = note ? note.textContent : '';
+
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'unit-sw';
@@ -48,6 +51,9 @@
         ths[1].textContent = inches ? (EN ? 'Width (in)' : 'العرض (بوصة)') : (EN ? 'Width (cm)' : 'العرض (سم)');
         ths[2].textContent = inches ? (EN ? 'Length (in)' : 'الطول (بوصة)') : (EN ? 'Length (cm)' : 'الطول (سم)');
       }
+      if (note) note.textContent = inches
+        ? (EN ? 'Sizes may vary by 0.4 to 0.8 in.' : 'المقاسات ممكن تختلف ٠٫٤–٠٫٨ بوصة.')
+        : noteCm;
       label();
     }
     btn.addEventListener('click', function () { inches = !inches; render(); });
