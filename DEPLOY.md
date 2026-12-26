@@ -26,3 +26,6 @@ Before every upload:
 3. Then upload.
 
 Rolling back is a checkout of a snapshot commit, never a rewrite. Latest snapshot: `_snapshots/2026-12-24/` (index.html 90,856 bytes).
+
+## 2026-12-26 deploy
+Uploaded the Masar footer line + the shared mail block (masar-mail.js v3) via the Cloudflare dashboard (Direct Upload, Production). Snapshot of what was live before the upload is in _snapshots/2026-12-26/ with its MANIFEST. Verified live after the deploy.
