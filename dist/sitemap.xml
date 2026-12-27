@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://naseej.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://naseej.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://naseej.pages.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://naseej.pages.dev/"/>
+  </url>
+  <url><loc>https://naseej.pages.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://naseej.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://naseej.pages.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://naseej.pages.dev/"/>
+  </url>
+  <url><loc>https://naseej.pages.dev/orders.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://naseej.pages.dev/orders.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://naseej.pages.dev/en/orders.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://naseej.pages.dev/orders.html"/>
+  </url>
+  <url><loc>https://naseej.pages.dev/en/orders.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://naseej.pages.dev/orders.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://naseej.pages.dev/en/orders.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://naseej.pages.dev/orders.html"/>
+  </url>
+</urlset>

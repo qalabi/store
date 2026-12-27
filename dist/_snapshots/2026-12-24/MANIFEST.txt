@@ -1,0 +1,6 @@
+snapshot of https://naseej.pages.dev taken 2026-12-24 (Cairo)
+index.html                   200    90856 42c0d393bbaca007
+restyle.css                  200      377 a8df425e10b9e39b
+brand/identity.css           200    10924 2072a860becce465
+counter.js                   200     2015 f5c2d9b01968b6d7
+currency.js                  200    15053 8c25237ef4566d14

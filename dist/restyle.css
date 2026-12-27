@@ -1,0 +1,5 @@
+/* Old layout, current palette (7 Dec 2026): palette variables only.
+   The Dec 4 flat-design overrides (fonts, radii, shadows, hero image, widths) are removed
+   so the pre-redesign layout is back, with the current colours kept. */
+:root{--paper:#fff;--card:#f4f6f8;--ink:#1a1d21;--line:#dde2e8;--muted:#5b6470;--green:#0b6b4d;--gold:#0b6b4d}
+[hidden]{display:none!important}
