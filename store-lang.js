@@ -1,4 +1,4 @@
-/* سور — طبقة اللغات لمسارات /fr/ /de/ … */
+/* نَسيج — طبقة اللغات لمسارات /fr/ /de/ … */
 (function () {
   'use strict';
   var L = window.NWL_FIXED_LANG, D = window.NWL_DICT || {};
