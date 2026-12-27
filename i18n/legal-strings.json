@@ -1,0 +1,170 @@
+[
+ {
+  "id": 11,
+  "kind": "prix",
+  "ar": "أمريكا $29.90 · أوروبا $29.90 · باقي العالم $29.90",
+  "en": "",
+  "fr": "États-Unis 29,90 $ · Europe 29,90 $ · Reste du monde 29,90 $"
+ },
+ {
+  "id": 22,
+  "kind": "livraison",
+  "ar": "Shipping charged separately: US $12.90 · Gulf $21.90 · Europe $12.90",
+  "en": "",
+  "fr": "Expédition facturée séparément selon la région : États-Unis 12,90 $ · Golfe 21,90 $ · Europe 12,90 $"
+ },
+ {
+  "id": 23,
+  "kind": "livraison",
+  "ar": "الشحن على حدة حسب المنطقة: أمريكا $12.90 · الخليج $21.90 · أوروبا $12.90",
+  "en": "Shipping charged separately: US $12.90 · Gulf $21.90 · Europe $12.90",
+  "fr": "Expédition facturée séparément selon la région : États-Unis 12,90 $ · Golfe 21,90 $ · Europe 12,90 $"
+ },
+ {
+  "id": 130,
+  "kind": "retour",
+  "ar": "30 days for print or fabric faults",
+  "en": "",
+  "fr": "30 jours pour un défaut d'impression ou de tissu"
+ },
+ {
+  "id": 132,
+  "kind": "retour",
+  "ar": "A wrong item or a print fault is replaced within 30 days of delivery.",
+  "en": "",
+  "fr": "Un article erroné ou un défaut d'impression est remplacé dans les 30 jours suivant la livraison."
+ },
+ {
+  "id": 140,
+  "kind": "prix",
+  "ar": "Three two-piece sets. Prices and sizes will be confirmed before release.",
+  "en": "",
+  "fr": "Trois ensembles de deux pièces. Prix et tailles seront confirmés avant la mise en ligne."
+ },
+ {
+  "id": 141,
+  "kind": "prix",
+  "ar": "٣ أطقم من قطعتين. السعر والمقاسات بيتحددوا قبل ما الأطقم تنزل.",
+  "en": "Three two-piece sets. Prices and sizes will be confirmed before release.",
+  "fr": "Trois ensembles de deux pièces. Prix et tailles seront confirmés avant la mise en ligne."
+ },
+ {
+  "id": 169,
+  "kind": "livraison",
+  "ar": "التوصيل والاسترجاع",
+  "en": "",
+  "fr": "Livraison et retours"
+ },
+ {
+  "id": 171,
+  "kind": "livraison",
+  "ar": "الشحن بيتحسب على حدة حسب المنطقة. التوصيل من ٥ لـ١٠ أيام عمل بعد تأكيد الطلب. بنشحن للتلات مناطق، وأمريكا والخليج أولويتنا، وأوروبا بعدهم.",
+  "en": "Shipping is charged separately by region. Delivery is 5 to 10 working days after you confirm the order. We ship to all three regions, with the US and the Gulf as our priority and Europe after them.",
+  "fr": "L'expédition est facturée séparément selon la région. Livraison en 5 à 10 jours ouvrés après confirmation de la commande. Nous expédions vers trois zones, les États-Unis et le Golfe en priorité."
+ },
+ {
+  "id": 176,
+  "kind": "livraison",
+  "ar": "المدة بعد الشحن",
+  "en": "Time after dispatch",
+  "fr": "Délai après expédition"
+ },
+ {
+  "id": 180,
+  "kind": "livraison",
+  "ar": "٣–٥ أيام",
+  "en": "3 to 5 days",
+  "fr": "3 à 5 jours"
+ },
+ {
+  "id": 184,
+  "kind": "livraison",
+  "ar": "بيتشحن من بريطانيا",
+  "en": "ships from the UK",
+  "fr": "expédié depuis le Royaume-Uni"
+ },
+ {
+  "id": 186,
+  "kind": "livraison",
+  "ar": "٦–٢١ يوم",
+  "en": "6 to 21 days",
+  "fr": "6 à 21 jours"
+ },
+ {
+  "id": 190,
+  "kind": "livraison",
+  "ar": "أوروبا أرخص وأسرع لأن الشحن جوّه أوروبا، والخليج بيمشي على خط بريطانيا الخارجي.",
+  "en": "Europe is cheaper and faster because the parcel travels inside Europe, while the Gulf goes out on the UK international route.",
+  "fr": "L'Europe est moins chère et plus rapide parce que le colis circule à l'intérieur de l'Europe, tandis que le Golfe passe par la ligne internationale britannique."
+ },
+ {
+  "id": 192,
+  "kind": "douane",
+  "ar": "أوروبا:",
+  "en": "",
+  "fr": "Europe :"
+ },
+ {
+  "id": 194,
+  "kind": "delai",
+  "ar": "Note: the carrier has posted a warning about possible disruption to Middle East services, so Gulf delivery times can slip.",
+  "en": "",
+  "fr": "Attention :"
+ },
+ {
+  "id": 196,
+  "kind": "delai",
+  "ar": "شركة الشحن منزّلة تحذير باحتمال اضطراب في خدمات الشرق الأوسط، فمواعيد الخليج ممكن تتأخر.",
+  "en": "Note: the carrier has posted a warning about possible disruption to Middle East services, so Gulf delivery times can slip.",
+  "fr": "Le transporteur a publié un avertissement sur d'éventuelles perturbations des services au Moyen-Orient ; les délais vers le Golfe peuvent donc glisser."
+ },
+ {
+  "id": 197,
+  "kind": "retour",
+  "ar": "الاسترجاع",
+  "en": "",
+  "fr": "Retours"
+ },
+ {
+  "id": 198,
+  "kind": "retour",
+  "ar": "لو القطعة وصلت غلط أو فيها عيب طباعة أو خامة، كلّمنا خلال ٣٠ يوم من الاستلام برقم الطلب وصور واضحة، وبنصلّح أو بنستبدل.",
+  "en": "",
+  "fr": "Si la pièce arrive erronée ou présente un défaut d'impression ou de tissu, écrivez-nous dans les 30 jours suivant la livraison avec le numéro de commande et des photos nettes : nous réparons ou remplaçons."
+ },
+ {
+  "id": 199,
+  "kind": "retour",
+  "ar": "القطعة المخصصة اللي اتعملت صح مش بترجع لمجرد تغيير الرأي، لأنها بتتعمل بعد الطلب ومش بتنفع لحد تاني.",
+  "en": "",
+  "fr": "Une pièce personnalisée réalisée correctement n'est pas reprise pour simple changement d'avis, car elle est fabriquée après la commande et ne convient à personne d'autre."
+ },
+ {
+  "id": 202,
+  "kind": "produit",
+  "ar": "المعاينة بتوضح مكان الطبعة ومقاسها. الشاشة بتنوّر اللون بينما الحبر بيطبع على خامة، فممكن يختلف اللون شوية. لو الملف محتاج تحسين بنبلغك قبل الطباعة.",
+  "en": "",
+  "fr": "L'aperçu montre l'emplacement et la taille de l'impression. L'écran éclaire la couleur alors que l'encre s'imprime sur un tissu : la couleur peut donc varier légèrement. Si le fichier doit être ajusté, écrivez-nous avant de commander."
+ },
+ {
+  "id": 204,
+  "kind": "commande",
+  "ar": "قبل ما الطباعة تبدأ، أيوه. بعد ما تدخل الإنتاج مفيش تغيير أو إلغاء، عشان القطعة بتتعمل مخصوص ليك.",
+  "en": "",
+  "fr": "Avant le début de l'impression, oui. Une fois la production lancée, plus de modification ni d'annulation, car la pièce est fabriquée pour vous."
+ },
+ {
+  "id": 206,
+  "kind": "fabrication",
+  "ar": "بتتطبع وتتوصّل عن طريق شريك طباعة عالمي متخصص في الطباعة حسب الطلب، والقطعة بتتبعت لعنوانك مباشرة.",
+  "en": "",
+  "fr": "Elle est imprimée et expédiée par un partenaire d'impression mondial spécialisé dans l'impression à la demande, et la pièce part directement à votre adresse."
+ },
+ {
+  "id": 207,
+  "kind": "prix",
+  "ar": "نَسيج — متجر مستقل لتصاميم ملابس محدودة. الأسعار بالدولار الأمريكي. القطع بتتعمل بعد الطلب.",
+  "en": "",
+  "fr": "Naseej — boutique indépendante de vêtements en séries limitées. Prix en dollars américains. Les pièces sont fabriquées après commande."
+ }
+]
