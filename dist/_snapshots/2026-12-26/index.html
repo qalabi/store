@@ -536,7 +536,7 @@
   function etaText() {
     var now = new Date(), a = addWorkDays(now, 5), b = addWorkDays(now, 10);
     var fmt = function (d) {
-      return d.toLocaleDateString(window.NWL_LANG === "en" ? "en-GB" : "ar-EG", { day: "numeric", month: "long" });
+      return d.toLocaleDateString(window.NWL_LANG === "en" ? "en-GB" : "ar-u-nu-latn", { day: "numeric", month: "long" });
     };
     return window.NWL_LANG === "en"
       ? "Shipping and timing will be confirmed before we open ordering"

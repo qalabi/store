@@ -293,7 +293,7 @@
       return;
     }
     var d = state.at ? new Date(state.at) : null;
-    var when = d ? d.toLocaleDateString(isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'long' }) : '';
+    var when = d ? d.toLocaleDateString(isEn() ? 'en-GB' : 'ar-u-nu-latn', { day: 'numeric', month: 'long' }) : '';
     var reg = regionLabel();
     el.textContent = t(
       (reg ? 'الأسعار المعروضة لـ' + reg + ' · ' : '') +

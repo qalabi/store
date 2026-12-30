@@ -154,10 +154,10 @@
       var fresh = rows.filter(function (r) { return r.status === 'new'; }).length;
       $('stats').innerHTML = '<div class="stat">طلبات <b>' + rows.length + '</b></div>'
         + '<div class="stat">جديدة <b>' + fresh + '</b></div>'
-        + '<div class="stat">إجمالي القيمة <b>' + sum.toLocaleString('ar-EG') + ' USD</b></div>';
+        + '<div class="stat">إجمالي القيمة <b>' + sum.toLocaleString('ar-u-nu-latn') + ' USD</b></div>';
       if (!rows.length) { $('rows').innerHTML = '<tr><td colspan="12">مفيش طلبات لسه.</td></tr>'; return; }
       $('rows').innerHTML = rows.map(function (r) {
-        var d = r.created_at ? new Date(r.created_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+        var d = r.created_at ? new Date(r.created_at).toLocaleString('ar-u-nu-latn', { dateStyle: 'short', timeStyle: 'short' }) : '';
         return '<tr data-id="' + esc(r.id) + '">'
           + '<td><span class="ref">' + esc(r.ref) + '</span></td>'
           + '<td style="white-space:nowrap">' + esc(d) + '</td>'
