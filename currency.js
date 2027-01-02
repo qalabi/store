@@ -284,7 +284,7 @@
     var el = document.getElementById('fxNote');
     if (!el) return;
     if (!state.rates) {
-      el.textContent = t('سعر التحويل مش متاح دلوقتي، والأسعار بالدولار.',
+      el.textContent = t('سعر التحويل غير متاح الآن، والأسعار بالدولار.',
         'Live conversion is unavailable right now; prices are in USD.');
       return;
     }

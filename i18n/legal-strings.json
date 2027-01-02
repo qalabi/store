@@ -58,7 +58,7 @@
  {
   "id": 171,
   "kind": "livraison",
-  "ar": "الشحن بيتحسب على حدة حسب المنطقة. التوصيل من ٥ لـ١٠ أيام عمل بعد تأكيد الطلب. بنشحن للتلات مناطق، وأمريكا والخليج أولويتنا، وأوروبا بعدهم.",
+  "ar": "يُحسب الشحن على حدة حسب المنطقة. والتوصيل من ٥ إلى ١٠ أيام عمل بعد تأكيد الطلب. ونشحن إلى المناطق الثلاث، وأمريكا والخليج أولويتنا، ثم أوروبا.",
   "en": "Shipping is charged separately by region. Delivery is 5 to 10 working days after you confirm the order. We ship to all three regions, with the US and the Gulf as our priority and Europe after them.",
   "fr": "L'expédition est facturée séparément selon la région. Livraison en 5 à 10 jours ouvrés après confirmation de la commande. Nous expédions vers trois zones, les États-Unis et le Golfe en priorité."
  },
@@ -128,14 +128,14 @@
  {
   "id": 198,
   "kind": "retour",
-  "ar": "لو القطعة وصلت غلط أو فيها عيب طباعة أو خامة، كلّمنا خلال ٣٠ يوم من الاستلام برقم الطلب وصور واضحة، وبنصلّح أو بنستبدل.",
+  "ar": "إذا وصلت القطعة خاطئة أو بها عيب طباعة أو خامة، فكلّمنا خلال ٣٠ يومًا من الاستلام برقم الطلب وصور واضحة، ونُصلح أو نستبدل.",
   "en": "",
   "fr": "Si la pièce arrive erronée ou présente un défaut d'impression ou de tissu, écrivez-nous dans les 30 jours suivant la livraison avec le numéro de commande et des photos nettes : nous réparons ou remplaçons."
  },
  {
   "id": 199,
   "kind": "retour",
-  "ar": "القطعة المخصصة اللي اتعملت صح مش بترجع لمجرد تغيير الرأي، لأنها بتتعمل بعد الطلب ومش بتنفع لحد تاني.",
+  "ar": "القطعة المخصصة التي صُنعت سليمة لا تُرد لمجرد تغيير الرأي، لأنها تُصنع بعد الطلب ولا تصلح لغيرك.",
   "en": "",
   "fr": "Une pièce personnalisée réalisée correctement n'est pas reprise pour simple changement d'avis, car elle est fabriquée après la commande et ne convient à personne d'autre."
  },
@@ -149,14 +149,14 @@
  {
   "id": 204,
   "kind": "commande",
-  "ar": "قبل ما الطباعة تبدأ، أيوه. بعد ما تدخل الإنتاج مفيش تغيير أو إلغاء، عشان القطعة بتتعمل مخصوص ليك.",
+  "ar": "قبل بدء الطباعة، نعم. وبعد دخولها الإنتاج لا تغيير ولا إلغاء، لأن القطعة تُصنع خصيصًا لك.",
   "en": "",
   "fr": "Avant le début de l'impression, oui. Une fois la production lancée, plus de modification ni d'annulation, car la pièce est fabriquée pour vous."
  },
  {
   "id": 206,
   "kind": "fabrication",
-  "ar": "بتتطبع وتتوصّل عن طريق شريك طباعة عالمي متخصص في الطباعة حسب الطلب، والقطعة بتتبعت لعنوانك مباشرة.",
+  "ar": "تُطبع وتُوصَّل عبر شريك طباعة عالمي متخصص في الطباعة حسب الطلب، وتُرسل القطعة إلى عنوانك مباشرة.",
   "en": "",
   "fr": "Elle est imprimée et expédiée par un partenaire d'impression mondial spécialisé dans l'impression à la demande, et la pièce part directement à votre adresse."
  },

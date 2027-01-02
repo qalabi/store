@@ -62,7 +62,7 @@
       <button id="btnUp" class="ghost" type="button">أول مرة: إنشاء الحساب</button>
     </div>
     <div class="msg" id="msg"></div>
-    <p class="note">الحساب ده لحسابك انت بس. الطلبات مش بتظهر لحد تاني.</p>
+    <p class="note">هذا الحساب لك وحدك. والطلبات لا تظهر لأي شخص آخر.</p>
   </div>
 
   <div id="app" class="hide">
@@ -78,10 +78,10 @@
           <th>رقم الطلب</th><th>التاريخ</th><th>الاسم</th><th>الموبايل</th><th>المنطقة</th><th>العنوان</th>
           <th>المقاس</th><th>اللون</th><th>ملاحظات</th><th>الإجمالي</th><th>الحالة</th><th></th>
         </tr></thead>
-        <tbody id="rows"><tr><td colspan="12">بيحمّل…</td></tr></tbody>
+        <tbody id="rows"><tr><td colspan="12">جارٍ التحميل…</td></tr></tbody>
       </table>
     </div>
-    <p class="note">الأرقام بتتحسب زي ما ظهرت للعميل في صفحة الطلب.</p>
+    <p class="note">الأرقام محسوبة كما ظهرت للعميل في صفحة الطلب.</p>
   </div>
 </div>
 
@@ -147,7 +147,7 @@
   }
 
   function load() {
-    $('rows').innerHTML = '<tr><td colspan="12">بيحمّل…</td></tr>';
+    $('rows').innerHTML = '<tr><td colspan="12">جارٍ التحميل…</td></tr>';
     api('nawl_orders?select=*&order=created_at.desc&limit=300').then(function (rows) {
       rows = rows || [];
       var sum = rows.reduce(function (a, r) { return a + (r.total || 0); }, 0);
